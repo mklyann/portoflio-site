@@ -22,7 +22,7 @@
     --bg: #f5f5f7;
     --surface: #ffffff;
     --border: #e5e5ea;
-    --accent: #a3d900;
+    --accent: #007bff;
     --accent2: #25b895;
     --text: #0a0a0f;
     --muted: #4a4a50;
@@ -1138,14 +1138,9 @@
     <!-- PHOTO -->
     <div class="hero-photo-wrap">
       <div class="hero-photo-frame" id="photoFrame">
-        <div class="hero-photo-placeholder" id="photoPlaceholder" onclick="document.getElementById('photoInput').click()">
-          <div class="upload-icon">📷</div>
-          <span>Cliquer pour<br>ajouter ma photo</span>
-        </div>
-        <img id="photoImg" src="" alt="Yann Moukoulou" style="display:none;">
+        <img id="photoImg" src="photo.jpg" alt="Yann Moukoulou">
       </div>
       <div class="photo-corner">✦</div>
-      <input type="file" id="photoInput" accept="image/*" style="display:none;">
     </div>
   </div>
 
@@ -1484,7 +1479,7 @@
   <div class="section-label">08 — Contact</div>
   <h2 class="section-title">Travaillons ensemble</h2>
   <p class="contact-desc">
-    Je suis à la recherche d'une alternance en développement Full-Stack et Data.<br>
+    Je suis à la recherche d'une alternance en développement Full-Stack Data ou Cybersécurité.<br>
     N'hésitez pas à me contacter pour discuter d'opportunités.
   </p>
 
@@ -1515,8 +1510,8 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Yann Moukoulou</div>
-  <div>Île-de-France, France — © 2025</div>
-  <div>Fait avec ♥ & du code</div>
+  <div>Île-de-France, France — © 2026</div>
+  <div>Fait avec amour & du code</div>
 </footer>
 
 <script>
@@ -1552,18 +1547,7 @@
   }
 
   // Photo upload
-  const photoInput = document.getElementById('photoInput');
-  const photoImg = document.getElementById('photoImg');
-  const photoPlaceholder = document.getElementById('photoPlaceholder');
-
-  photoInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    photoImg.src = url;
-    photoImg.style.display = 'block';
-    photoPlaceholder.style.display = 'none';
-  });
+  // Removed: photo upload functionality is no longer needed
 
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
