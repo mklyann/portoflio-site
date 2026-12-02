@@ -58,34 +58,17 @@ const countUp = (el) => {
   requestAnimationFrame(tick);
 };
 
-const typeIn = (term) => {
-  const out = term.querySelector(".typed");
-  const text = out.dataset.text;
-  if (reduced) { out.textContent = text; term.classList.add("done"); return; }
-  let i = 0;
-  const step = () => {
-    out.textContent = text.slice(0, ++i);
-    if (i < text.length) setTimeout(step, 55 + Math.random() * 60);
-    else setTimeout(() => term.classList.add("done"), 450);
-  };
-  setTimeout(step, 400);
-};
-
 const once = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
     const el = e.target;
-    if (el.matches("[data-chart]")) {
-      el.classList.add("on");
-      countUp(el.querySelector("[data-count]"));
-    } else {
-      typeIn(el);
-    }
+    el.classList.add("on");
+    countUp(el.querySelector("[data-count]"));
     once.unobserve(el);
   });
 }, { threshold: 0.5 });
 
-document.querySelectorAll("[data-chart], [data-terminal]").forEach((el) => once.observe(el));
+document.querySelectorAll("[data-chart]").forEach((el) => once.observe(el));
 
 const progress = document.querySelector(".progress");
 const nav = document.querySelector(".nav");

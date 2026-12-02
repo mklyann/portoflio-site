@@ -371,8 +371,6 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 
 .card.reveal.in { transition: opacity .9s var(--ease), transform .25s ease-out; }
 
-.reverse .card-text { order: 2; }
-
 .tag {
   display: inline-block;
   margin: 0 0 1rem;
@@ -464,47 +462,6 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 .bar-row.accent i { background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition-delay: .6s; }
 
 .chart.on .bar i { transform: none; }
-
-.terminal {
-  padding: 0;
-  overflow: hidden;
-  background: #111114;
-  color: #d8d4cc;
-  border: 1px solid #222228;
-}
-
-.term-bar { display: flex; gap: 6px; padding: .8rem 1rem; border-bottom: 1px solid #222228; }
-.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #333339; }
-.term-bar i:first-child { background: #ff5f57; }
-.term-bar i:nth-child(2) { background: #febc2e; }
-.term-bar i:nth-child(3) { background: #28c840; }
-
-.terminal pre {
-  margin: 0;
-  padding: 1.25rem 1.25rem 1.75rem;
-  font-family: var(--mono);
-  font-size: .85rem;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  min-height: 13rem;
-}
-
-.prompt { color: var(--accent); }
-.ok { color: #5fd38a; }
-
-.caret {
-  display: inline-block;
-  width: .55em; height: 1.1em;
-  vertical-align: -.2em;
-  background: #d8d4cc;
-  animation: blink 1s steps(1) infinite;
-}
-
-@keyframes blink { 50% { opacity: 0; } }
-
-.term-out { opacity: 0; transition: opacity .5s; }
-.terminal.done .term-out { opacity: 1; }
-.terminal.done .caret { display: none; }
 
 .sub {
   margin: 4rem 0 1.5rem;
@@ -692,7 +649,6 @@ footer a { text-decoration: none; }
   .hero-photo { order: -1; width: 130px; }
   .hero-name .italic { padding-left: .3em; }
   .card { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; border-radius: 22px; }
-  .reverse .card-text { order: 0; }
   .grid { grid-template-columns: 1fr; }
   .scroll-hint { display: none; }
 }
@@ -705,8 +661,6 @@ footer a { text-decoration: none; }
   .bar-row span { grid-column: 1 / -1; margin-bottom: -.4rem; }
   .timeline li, .skills > div { grid-template-columns: 1fr; gap: .2rem; }
   .card-visual { padding: 1.5rem; }
-  .terminal { padding: 0; }
-  .terminal pre { font-size: .78rem; }
   footer { flex-direction: column; }
 }
 
