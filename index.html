@@ -7,82 +7,193 @@
 <meta name="description" content="Yann Moukoulou, étudiant en informatique à SUPINFO Paris. Projets, parcours et contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
 
-<header class="intro">
-  <img src="photo.jpg" alt="Yann Moukoulou" class="photo" width="96" height="96">
-  <div>
-    <h1>Yann Moukoulou</h1>
-    <p>Étudiant en informatique à SUPINFO, à Paris. Je m'intéresse au développement, à la data et à la cybersécurité, et je cherche une alternance dans l'un de ces domaines.</p>
-    <p class="links">
-      <a href="https://github.com/mklyann">GitHub</a>
-      <a href="https://linkedin.com/in/yann-moukoulou">LinkedIn</a>
-      <a href="CV_Yann_MOUKOULOU.pdf">CV (PDF)</a>
-      <a href="mailto:yannmoukoulou@yahoo.com">Email</a>
-    </p>
+<nav class="nav">
+  <a href="#top" class="nav-name">YM</a>
+  <div class="nav-links">
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact">Contact</a>
   </div>
+  <a href="CV_Yann_MOUKOULOU.pdf" class="nav-cv">CV</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="kicker reveal">Alternance · rentrée 2027</p>
+    <h1 class="hero-name" aria-label="Yann Moukoulou">
+      <span class="line" data-split>Yann</span>
+      <span class="line italic" data-split>Moukoulou</span>
+    </h1>
+    <p class="hero-lead reveal">
+      Étudiant en informatique à SUPINFO, à Paris.<br>
+      Ce qui m'intéresse :
+      <span class="rotator" aria-live="polite"><span class="rotator-word">le développement web</span></span>
+    </p>
+    <div class="hero-actions reveal">
+      <a href="#projets" class="btn btn-solid magnetic">Voir mes projets</a>
+      <a href="https://github.com/mklyann" class="btn btn-line magnetic">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/yann-moukoulou" class="btn btn-line magnetic">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="hero-photo reveal">
+    <div class="ring"></div>
+    <img src="photo.jpg" alt="Yann Moukoulou" width="220" height="220">
+  </div>
+  <a href="#projets" class="scroll-hint" aria-label="Descendre"><span></span></a>
 </header>
 
+<main>
+
 <section id="projets">
-  <h2>Projets</h2>
+  <div class="section-head reveal">
+    <span class="index">01</span>
+    <h2>Projets</h2>
+  </div>
 
-  <article class="project">
-    <h3><a href="https://github.com/mklyann/titanic-survival">Titanic : prédire la survie des passagers</a></h3>
-    <p class="meta">Python · pandas · scikit-learn · Jupyter</p>
-    <p>À partir des données des 891 passagers du Titanic, j'ai construit un modèle qui prédit qui a survécu. Exploration des données, création de variables (titre extrait du nom, taille de la famille), puis comparaison d'une régression logistique et d'une random forest.</p>
-    <p class="result"><strong>84 %</strong> de bonnes prédictions sur le jeu de test, contre 62 % pour une prédiction naïve.</p>
+  <article class="card featured reveal tilt">
+    <div class="card-text">
+      <p class="tag">Data science</p>
+      <h3><a href="https://github.com/mklyann/titanic-survival">Titanic : prédire la survie des passagers</a></h3>
+      <p>À partir des données des 891 passagers du Titanic, j'ai construit un modèle qui prédit qui a survécu. Exploration des données, création de variables (titre extrait du nom, taille de la famille), puis comparaison d'une régression logistique et d'une random forest.</p>
+      <p class="stack">Python · pandas · scikit-learn · Jupyter</p>
+      <a href="https://github.com/mklyann/titanic-survival" class="more">Voir le code <span class="arrow">→</span></a>
+    </div>
+    <div class="card-visual chart" data-chart>
+      <p class="big"><span data-count="84">0</span><small>%</small></p>
+      <p class="big-label">de bonnes prédictions sur le jeu de test</p>
+      <div class="bars">
+        <div class="bar-row">
+          <span>Prédiction naïve</span>
+          <div class="bar"><i style="--w:62%"></i></div>
+          <b>62 %</b>
+        </div>
+        <div class="bar-row accent">
+          <span>Régression logistique</span>
+          <div class="bar"><i style="--w:84%"></i></div>
+          <b>84 %</b>
+        </div>
+      </div>
+    </div>
   </article>
 
-  <article class="project">
-    <h3><a href="https://github.com/mklyann/task-manager-cli">task-manager-cli</a></h3>
-    <p class="meta">Python · argparse · JSON · pytest</p>
-    <p>Un gestionnaire de tâches qui s'utilise dans le terminal. Les tâches sont enregistrées dans un fichier JSON et le code est couvert par des tests pytest.</p>
+  <article class="card featured reverse reveal tilt">
+    <div class="card-text">
+      <p class="tag">Outil en ligne de commande</p>
+      <h3><a href="https://github.com/mklyann/task-manager-cli">task-manager-cli</a></h3>
+      <p>Un gestionnaire de tâches qui s'utilise dans le terminal. Les tâches sont enregistrées dans un fichier JSON et le code est couvert par des tests pytest.</p>
+      <p class="stack">Python · argparse · JSON · pytest</p>
+      <a href="https://github.com/mklyann/task-manager-cli" class="more">Voir le code <span class="arrow">→</span></a>
+    </div>
+    <div class="card-visual terminal" data-terminal>
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <pre><span class="prompt">$</span> <span class="typed" data-text="python -m pytest"></span><span class="caret"></span>
+<span class="term-out">collected 22 items
+
+tests/ <span class="ok">......................</span>   [100%]
+
+<span class="ok">========== 22 passed ==========</span></span></pre>
+    </div>
   </article>
 
-  <h3 class="sub">Projets d'école</h3>
-  <ul class="plain">
-    <li><strong>Réseau social étudiant</strong> : réseau interne pour étudiants et enseignants, avec profils, publications et messagerie. PHP, JavaScript, SQL.</li>
-    <li><strong>Site d'annonces</strong> : publication et consultation d'annonces en ligne. PHP, JavaScript, SQL.</li>
-    <li><strong>Infrastructure Windows Server</strong> : services réseau, intégration de postes clients et VPN pour l'accès à distance, en environnement virtualisé.</li>
-    <li><strong>Serveur Linux</strong> : gestion des utilisateurs, services réseau, sécurisation et automatisation des tâches d'administration.</li>
-  </ul>
+  <h3 class="sub reveal">Projets d'école</h3>
+  <div class="grid">
+    <article class="mini reveal">
+      <h4>Réseau social étudiant</h4>
+      <p>Réseau interne pour étudiants et enseignants, avec profils, publications et messagerie.</p>
+      <p class="stack">PHP · JavaScript · SQL</p>
+    </article>
+    <article class="mini reveal">
+      <h4>Site d'annonces</h4>
+      <p>Publication et consultation d'annonces en ligne.</p>
+      <p class="stack">PHP · JavaScript · SQL</p>
+    </article>
+    <article class="mini reveal">
+      <h4>Infrastructure Windows Server</h4>
+      <p>Services réseau, intégration de postes clients et VPN pour l'accès à distance, en environnement virtualisé.</p>
+      <p class="stack">Windows Server · VPN</p>
+    </article>
+    <article class="mini reveal">
+      <h4>Serveur Linux</h4>
+      <p>Gestion des utilisateurs, services réseau, sécurisation et automatisation des tâches d'administration.</p>
+      <p class="stack">Linux · Bash</p>
+    </article>
+  </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Java</span><span>PHP</span><span>C/C++</span><span>SQL</span><span>pandas</span><span>scikit-learn</span><span>Linux</span><span>Bash</span><span>Windows Server</span><span>Cisco</span><span>AWS</span><span>Git</span>
+    <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Java</span><span>PHP</span><span>C/C++</span><span>SQL</span><span>pandas</span><span>scikit-learn</span><span>Linux</span><span>Bash</span><span>Windows Server</span><span>Cisco</span><span>AWS</span><span>Git</span>
+  </div>
+</div>
+
 <section id="parcours">
-  <h2>Parcours</h2>
+  <div class="section-head reveal">
+    <span class="index">02</span>
+    <h2>Parcours</h2>
+  </div>
   <ol class="timeline">
-    <li><span class="date">2025 – 2026</span><div><strong>SUPINFO</strong>, Paris<br><span class="muted">Bachelor informatique : algorithmique, réseaux (CCNA), C++, Linux (LPIC-1), React, statistiques, théorie des graphes.</span></div></li>
-    <li><span class="date">2024 – 2025</span><div><strong>Étudiant ambassadeur</strong>, ESIEA<br><span class="muted">Salons, journées portes ouvertes, accompagnement des futurs étudiants.</span></div></li>
-    <li><span class="date">2023 – 2025</span><div><strong>ESIEA</strong>, Ivry-sur-Seine<br><span class="muted">Développement web (PHP, JavaScript), cloud (AWS), Java.</span></div></li>
-    <li><span class="date">2023</span><div><strong>Stage</strong>, Banque des États de l'Afrique Centrale, Congo<br><span class="muted">Support utilisateurs et maintenance du parc informatique avec l'équipe IT.</span></div></li>
-    <li><span class="date">2022 – 2023</span><div><strong>ESPRIT</strong>, Tunis<br><span class="muted">Développement web en Python et PHP, administration de serveurs Linux et Windows.</span></div></li>
-    <li><span class="date">2021</span><div><strong>Prépas Internationales</strong>, Yaoundé<br><span class="muted">Classe préparatoire.</span></div></li>
-    <li><span class="date">2019</span><div><strong>Stage</strong>, INNOVATECH, Yaoundé<br><span class="muted">Système de smart parking et véhicule piloté par Arduino.</span></div></li>
+    <li class="reveal"><span class="date">2025 – 2026</span><div><h4>SUPINFO <span>Paris</span></h4><p>Bachelor informatique : algorithmique, réseaux (CCNA), C++, Linux (LPIC-1), React, statistiques, théorie des graphes.</p></div></li>
+    <li class="reveal"><span class="date">2024 – 2025</span><div><h4>Étudiant ambassadeur <span>ESIEA</span></h4><p>Salons, journées portes ouvertes, accompagnement des futurs étudiants.</p></div></li>
+    <li class="reveal"><span class="date">2023 – 2025</span><div><h4>ESIEA <span>Ivry-sur-Seine</span></h4><p>Développement web (PHP, JavaScript), cloud (AWS), Java.</p></div></li>
+    <li class="reveal"><span class="date">2023</span><div><h4>Stage <span>Banque des États de l'Afrique Centrale, Congo</span></h4><p>Support utilisateurs et maintenance du parc informatique avec l'équipe IT.</p></div></li>
+    <li class="reveal"><span class="date">2022 – 2023</span><div><h4>ESPRIT <span>Tunis</span></h4><p>Développement web en Python et PHP, administration de serveurs Linux et Windows.</p></div></li>
+    <li class="reveal"><span class="date">2021</span><div><h4>Prépas Internationales <span>Yaoundé</span></h4><p>Classe préparatoire.</p></div></li>
+    <li class="reveal"><span class="date">2019</span><div><h4>Stage <span>INNOVATECH, Yaoundé</span></h4><p>Système de smart parking et véhicule piloté par Arduino.</p></div></li>
   </ol>
 </section>
 
 <section id="competences">
-  <h2>Compétences</h2>
+  <div class="section-head reveal">
+    <span class="index">03</span>
+    <h2>Compétences</h2>
+  </div>
   <dl class="skills">
-    <dt>Langages</dt><dd>Python, JavaScript, TypeScript, Java, PHP, C/C++, SQL</dd>
-    <dt>Web</dt><dd>React, Node.js, HTML, CSS</dd>
-    <dt>Data</dt><dd>pandas, scikit-learn, Jupyter, MySQL, Neo4j</dd>
-    <dt>Systèmes et réseaux</dt><dd>Linux, Bash, Windows Server, Cisco (CCNA), AWS</dd>
-    <dt>Outils</dt><dd>Git, GitHub, VS Code</dd>
-    <dt>Langues</dt><dd>Français (natif), anglais (intermédiaire)</dd>
+    <div class="reveal"><dt>Langages</dt><dd>Python, JavaScript, TypeScript, Java, PHP, C/C++, SQL</dd></div>
+    <div class="reveal"><dt>Web</dt><dd>React, Node.js, HTML, CSS</dd></div>
+    <div class="reveal"><dt>Data</dt><dd>pandas, scikit-learn, Jupyter, MySQL, Neo4j</dd></div>
+    <div class="reveal"><dt>Systèmes et réseaux</dt><dd>Linux, Bash, Windows Server, Cisco (CCNA), AWS</dd></div>
+    <div class="reveal"><dt>Outils</dt><dd>Git, GitHub, VS Code</dd></div>
+    <div class="reveal"><dt>Langues</dt><dd>Français (natif), anglais (intermédiaire)</dd></div>
   </dl>
 </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Le plus simple est de m'écrire à <a href="mailto:yannmoukoulou@yahoo.com">yannmoukoulou@yahoo.com</a>, ou de m'appeler au <a href="tel:+33669935148" class="nowrap">06 69 93 51 48</a>.</p>
+<section id="contact" class="contact">
+  <div class="section-head reveal">
+    <span class="index">04</span>
+    <h2>Contact</h2>
+  </div>
+  <p class="contact-title reveal">Je cherche une alternance pour l'année <em>2027-2028</em>.</p>
+  <p class="reveal">Développement, data ou cybersécurité : si vous avez un poste, écrivez-moi.</p>
+  <div class="contact-actions reveal">
+    <a href="mailto:yannmoukoulou@yahoo.com" class="btn btn-solid btn-big magnetic">yannmoukoulou@yahoo.com</a>
+    <button type="button" class="btn btn-line copy" data-copy="yannmoukoulou@yahoo.com">Copier l'adresse</button>
+  </div>
+  <p class="contact-alt reveal"><a href="tel:+33669935148" class="nowrap">06 69 93 51 48</a> · <a href="CV_Yann_MOUKOULOU.pdf">Télécharger le CV</a></p>
 </section>
 
 </main>
-<footer>Yann Moukoulou · Île-de-France</footer>
+
+<footer>
+  <span>Yann Moukoulou · Île-de-France</span>
+  <a href="#top">Haut de page ↑</a>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
