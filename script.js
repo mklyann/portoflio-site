@@ -162,69 +162,27 @@ document.querySelectorAll(".copy").forEach((btn) => {
 const canvas = document.querySelector(".field");
 const ctx = canvas.getContext("2d");
 const hero = document.querySelector(".hero");
-const mouse = { x: -9999, y: -9999 };
-let dots = [];
-let visible = true;
-let dotColor = getComputedStyle(document.documentElement).getPropertyValue("--dot").trim();
+const dotColor = () => getComputedStyle(document.documentElement).getPropertyValue("--dot").trim();
 
-const resize = () => {
+const drawField = () => {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const { width, height } = hero.getBoundingClientRect();
   canvas.width = width * dpr;
   canvas.height = height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const gap = width < 640 ? 26 : 32;
-  dots = [];
+  const color = dotColor();
   for (let y = gap / 2; y < height; y += gap) {
-    for (let x = gap / 2; x < width; x += gap) dots.push({ x, y });
-  }
-};
-
-const draw = (t) => {
-  const { width, height } = canvas.getBoundingClientRect();
-  ctx.clearRect(0, 0, width, height);
-  const time = t * 0.0006;
-  for (const d of dots) {
-    const wave = Math.sin(d.x * 0.012 + time) * Math.cos(d.y * 0.014 + time * 0.8);
-    let x = d.x;
-    let y = d.y + wave * 7;
-    const dx = x - mouse.x;
-    const dy = y - mouse.y;
-    const dist = Math.hypot(dx, dy);
-    let size = 1 + (wave + 1) * 0.6;
-    let alpha = 0.18 + (wave + 1) * 0.12;
-    if (dist < 160) {
-      const f = 1 - dist / 160;
-      x += (dx / (dist || 1)) * f * 22;
-      y += (dy / (dist || 1)) * f * 22;
-      size += f * 1.6;
-      alpha += f * 0.5;
+    for (let x = gap / 2; x < width; x += gap) {
+      const wave = Math.sin(x * 0.012) * Math.cos(y * 0.014);
+      ctx.fillStyle = `rgba(${color}, ${0.18 + (wave + 1) * 0.12})`;
+      ctx.beginPath();
+      ctx.arc(x, y + wave * 7, 1 + (wave + 1) * 0.6, 0, Math.PI * 2);
+      ctx.fill();
     }
-    ctx.fillStyle = `rgba(${dotColor}, ${Math.min(alpha, 0.9)})`;
-    ctx.beginPath();
-    ctx.arc(x, y, size, 0, Math.PI * 2);
-    ctx.fill();
   }
 };
 
-const loop = (t) => {
-  if (visible) draw(t);
-  requestAnimationFrame(loop);
-};
-
-resize();
-addEventListener("resize", resize);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  dotColor = getComputedStyle(document.documentElement).getPropertyValue("--dot").trim();
-  if (reduced) draw(0);
-});
-hero.addEventListener("pointermove", (e) => {
-  const r = hero.getBoundingClientRect();
-  mouse.x = e.clientX - r.left;
-  mouse.y = e.clientY - r.top;
-});
-hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
-
-if (reduced) draw(0);
-else requestAnimationFrame(loop);
+drawField();
+addEventListener("resize", drawField);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawField);
