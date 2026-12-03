@@ -371,6 +371,8 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 
 .card.reveal.in { transition: opacity .9s var(--ease), transform .25s ease-out; }
 
+.reverse .card-text { order: 2; }
+
 .tag {
   display: inline-block;
   margin: 0 0 1rem;
@@ -436,7 +438,7 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 
 .bar-row {
   display: grid;
-  grid-template-columns: 9.5rem 1fr 3rem;
+  grid-template-columns: 9.5rem 1fr 3.5rem;
   align-items: center;
   gap: .75rem;
   margin-bottom: .8rem;
@@ -649,6 +651,7 @@ footer a { text-decoration: none; }
   .hero-photo { order: -1; width: 130px; }
   .hero-name .italic { padding-left: .3em; }
   .card { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; border-radius: 22px; }
+  .reverse .card-text { order: 0; }
   .grid { grid-template-columns: 1fr; }
   .scroll-hint { display: none; }
 }
@@ -657,7 +660,7 @@ footer a { text-decoration: none; }
   .nav-links { display: none; }
   .nav { gap: 1rem; }
   section { padding-top: 5rem; }
-  .bar-row { grid-template-columns: 1fr 3rem; }
+  .bar-row { grid-template-columns: 1fr 3.5rem; }
   .bar-row span { grid-column: 1 / -1; margin-bottom: -.4rem; }
   .timeline li, .skills > div { grid-template-columns: 1fr; gap: .2rem; }
   .card-visual { padding: 1.5rem; }
