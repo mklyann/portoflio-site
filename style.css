@@ -465,6 +465,8 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 
 .chart.on .bar i { transform: none; }
 
+.bars-note { margin: .4rem 0 0; font-size: .8rem; color: var(--muted); }
+
 .sub {
   margin: 4rem 0 1.5rem;
   font-family: var(--serif);

@@ -127,6 +127,43 @@
     </div>
   </article>
 
+  <article class="card featured reveal tilt">
+    <div class="card-text">
+      <p class="tag">Machine learning · régression</p>
+      <h3><a href="https://github.com/mklyann/HousePricePrediction">Prédire le prix des logements en Californie</a></h3>
+      <p>À partir des 20 640 quartiers du recensement californien, j'ai prédit le prix médian des logements. Exploration, variables ajoutées (pièces par ménage, distance aux grandes villes), puis six modèles comparés en validation croisée, du simple modèle linéaire au gradient boosting optimisé.</p>
+      <p class="stack">Python · pandas · scikit-learn · Matplotlib</p>
+      <a href="https://github.com/mklyann/HousePricePrediction" class="more">Voir le code <span class="arrow">→</span></a>
+    </div>
+    <div class="card-visual chart" data-chart>
+      <p class="big"><span data-count="86">0</span><small>%</small></p>
+      <p class="big-label">de la variance des prix expliquée sur le jeu de test (R² = 0,857)</p>
+      <div class="bars">
+        <div class="bar-row">
+          <span>Baseline</span>
+          <div class="bar"><i style="--w:100%"></i></div>
+          <b>116 k$</b>
+        </div>
+        <div class="bar-row">
+          <span>Régression linéaire</span>
+          <div class="bar"><i style="--w:58%"></i></div>
+          <b>67 k$</b>
+        </div>
+        <div class="bar-row">
+          <span>Random Forest</span>
+          <div class="bar"><i style="--w:42%"></i></div>
+          <b>48 k$</b>
+        </div>
+        <div class="bar-row accent">
+          <span>Gradient boosting</span>
+          <div class="bar"><i style="--w:39%"></i></div>
+          <b>45 k$</b>
+        </div>
+      </div>
+      <p class="bars-note">Erreur moyenne (RMSE) en validation croisée</p>
+    </div>
+  </article>
+
   <h3 class="sub reveal">Projets d'école</h3>
   <div class="grid">
     <article class="mini reveal">
