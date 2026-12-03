@@ -407,6 +407,17 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
   text-decoration: none;
 }
 
+.demo {
+  margin-top: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.demo-title { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.demo-note { font-size: .9rem; color: var(--muted); margin: .4rem 0 1rem; }
+.demo-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+.demo-links .more { margin-top: 0; }
+
 .more .arrow { transition: transform .4s var(--ease); }
 .more:hover .arrow { transform: translateX(6px); }
 
