@@ -1,0 +1,85 @@
+INSERT INTO technologies (name, banner_position) VALUES
+  ('Python', 1), ('JavaScript', 2), ('TypeScript', 3), ('React', 4), ('Node.js', 5), ('Java', 6),
+  ('PHP', 7), ('C/C++', 8), ('SQL', 9), ('pandas', 10), ('scikit-learn', 11), ('Linux', 12),
+  ('Bash', 13), ('Windows Server', 14), ('Cisco', 15), ('AWS', 16), ('Git', 17),
+  ('Vite', NULL), ('Vitest', NULL), ('statsmodels', NULL), ('Matplotlib', NULL), ('VPN', NULL);
+
+INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url, screenshot, screenshot_alt) VALUES
+  ('suivi-candidatures', 'perso', 1, 'Suivi des candidatures',
+   'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
+   'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app',
+   '/img/suivi-candidatures-sombre.jpg', 'Tableau de bord de l''application de suivi des candidatures'),
+  ('money-controller', 'perso', 2, 'Money controller : analyser et prévoir ses dépenses',
+   'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
+   'https://github.com/mklyann/Money-controller', NULL, NULL, NULL),
+  ('house-price-prediction', 'perso', 3, 'Prédire le prix des logements en Californie',
+   'À partir des 20 640 quartiers du recensement californien, j''ai prédit le prix médian des logements. Exploration, variables ajoutées (pièces par ménage, distance aux grandes villes), puis six modèles comparés en validation croisée, de la régression linéaire au gradient boosting optimisé.',
+   'https://github.com/mklyann/HousePricePrediction', NULL, NULL, NULL),
+  ('titanic', 'perso', 4, 'Titanic : prédire la survie des passagers',
+   'À partir des données des 891 passagers du Titanic, j''ai construit un modèle qui prédit qui a survécu. Exploration des données, 20 variables préparées (titre extrait du nom, taille de la famille, pont de la cabine), puis six modèles comparés en validation croisée et optimisés avec GridSearch.',
+   'https://github.com/mklyann/Titanic-SurvivalData', NULL, NULL, NULL),
+  ('reseau-social', 'ecole', 1, 'Réseau social étudiant',
+   'Réseau interne pour étudiants et enseignants, avec profils, publications et messagerie.', NULL, NULL, NULL, NULL),
+  ('site-annonces', 'ecole', 2, 'Site d''annonces',
+   'Publication et consultation d''annonces en ligne.', NULL, NULL, NULL, NULL),
+  ('windows-server', 'ecole', 3, 'Infrastructure Windows Server',
+   'Services réseau, intégration de postes clients et VPN pour l''accès à distance, en environnement virtualisé.', NULL, NULL, NULL, NULL),
+  ('serveur-linux', 'ecole', 4, 'Serveur Linux',
+   'Gestion des utilisateurs, services réseau, sécurisation et automatisation des tâches d''administration.', NULL, NULL, NULL, NULL);
+
+INSERT INTO project_technologies (project_id, technology_id, position)
+SELECT p.id, t.id, s.position
+FROM (VALUES
+  ('suivi-candidatures', 'React', 1), ('suivi-candidatures', 'TypeScript', 2), ('suivi-candidatures', 'Vite', 3), ('suivi-candidatures', 'Vitest', 4),
+  ('money-controller', 'Python', 1), ('money-controller', 'pandas', 2), ('money-controller', 'scikit-learn', 3), ('money-controller', 'statsmodels', 4),
+  ('house-price-prediction', 'Python', 1), ('house-price-prediction', 'pandas', 2), ('house-price-prediction', 'scikit-learn', 3), ('house-price-prediction', 'Matplotlib', 4),
+  ('titanic', 'Python', 1), ('titanic', 'pandas', 2), ('titanic', 'scikit-learn', 3),
+  ('reseau-social', 'PHP', 1), ('reseau-social', 'JavaScript', 2), ('reseau-social', 'SQL', 3),
+  ('site-annonces', 'PHP', 1), ('site-annonces', 'JavaScript', 2), ('site-annonces', 'SQL', 3),
+  ('windows-server', 'Windows Server', 1), ('windows-server', 'VPN', 2),
+  ('serveur-linux', 'Linux', 1), ('serveur-linux', 'Bash', 2)
+) AS s (slug, tech, position)
+JOIN projects p ON p.slug = s.slug
+JOIN technologies t ON t.name = s.tech;
+
+INSERT INTO project_results (project_id, value, unit, label, note)
+SELECT p.id, r.value, r.unit, r.label, r.note
+FROM (VALUES
+  ('money-controller', 132, '€', 'd''erreur moyenne par mois avec le modèle retenu, en validation glissante sur 12 mois', NULL),
+  ('house-price-prediction', 86, '%', 'de la variance des prix expliquée sur le jeu de test (R² = 0,857)', 'Erreur moyenne (RMSE) en validation croisée'),
+  ('titanic', 84, '%', 'de bonnes prédictions sur le jeu de test', NULL)
+) AS r (slug, value, unit, label, note)
+JOIN projects p ON p.slug = r.slug;
+
+INSERT INTO result_bars (project_id, position, label, width, value, highlighted)
+SELECT p.id, b.position, b.label, b.width, b.value, b.highlighted
+FROM (VALUES
+  ('money-controller', 1, 'Moyenne 12 mois', 51, '132 €', true),
+  ('money-controller', 2, 'Ridge', 79, '206 €', false),
+  ('money-controller', 3, 'SARIMA', 97, '251 €', false),
+  ('money-controller', 4, 'Holt-Winters', 98, '254 €', false),
+  ('house-price-prediction', 1, 'Baseline', 100, '116 k$', false),
+  ('house-price-prediction', 2, 'Régression linéaire', 58, '67 k$', false),
+  ('house-price-prediction', 3, 'Random Forest', 42, '48 k$', false),
+  ('house-price-prediction', 4, 'Gradient boosting', 39, '45 k$', true),
+  ('titanic', 1, 'Prédiction naïve', 62, '62 %', false),
+  ('titanic', 2, 'Régression logistique', 84, '84 %', true)
+) AS b (slug, position, label, width, value, highlighted)
+JOIN projects p ON p.slug = b.slug;
+
+INSERT INTO experiences (start_year, end_year, title, place, description) VALUES
+  (2025, 2026, 'SUPINFO', 'Paris', 'Bachelor informatique : algorithmique, réseaux (CCNA), C++, Linux (LPIC-1), React, statistiques, théorie des graphes.'),
+  (2024, 2025, 'Étudiant ambassadeur', 'ESIEA', 'Salons, journées portes ouvertes, accompagnement des futurs étudiants.'),
+  (2023, 2025, 'ESIEA', 'Ivry-sur-Seine', 'Développement web (PHP, JavaScript), cloud (AWS), Java.'),
+  (2023, NULL, 'Stage', 'Banque des États de l''Afrique Centrale, Congo', 'Support utilisateurs et maintenance du parc informatique avec l''équipe IT.'),
+  (2022, 2023, 'ESPRIT', 'Tunis', 'Développement web en Python et PHP, administration de serveurs Linux et Windows.'),
+  (2021, NULL, 'Prépas Internationales', 'Yaoundé', NULL),
+  (2019, NULL, 'Stage', 'INNOVATECH, Yaoundé', 'Système de smart parking et véhicule piloté par Arduino.');
+
+INSERT INTO skill_groups (position, name, items) VALUES
+  (1, 'Langages', 'Python, JavaScript, TypeScript, Java, PHP, C/C++, SQL'),
+  (2, 'Web', 'React, Node.js, HTML, CSS'),
+  (3, 'Data', 'pandas, scikit-learn, Jupyter, MySQL, Neo4j'),
+  (4, 'Systèmes et réseaux', 'Linux, Bash, Windows Server, Cisco (CCNA), AWS'),
+  (5, 'Outils', 'Git, GitHub, VS Code'),
+  (6, 'Langues', 'Français (natif), anglais (intermédiaire)');
