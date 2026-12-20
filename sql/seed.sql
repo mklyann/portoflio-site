@@ -1,14 +1,13 @@
-INSERT INTO technologies (name, banner_position) VALUES
-  ('Python', 1), ('JavaScript', 2), ('TypeScript', 3), ('React', 4), ('Node.js', 5), ('Java', 6),
-  ('PHP', 7), ('C/C++', 8), ('SQL', 9), ('pandas', 10), ('scikit-learn', 11), ('Linux', 12),
-  ('Bash', 13), ('Windows Server', 14), ('Cisco', 15), ('AWS', 16), ('Git', 17),
-  ('Vite', NULL), ('Vitest', NULL), ('statsmodels', NULL), ('Matplotlib', NULL), ('VPN', NULL);
+INSERT INTO technologies (name) VALUES
+  ('Python'), ('JavaScript'), ('TypeScript'), ('React'), ('Node.js'), ('Java'), ('PHP'), ('C/C++'),
+  ('SQL'), ('pandas'), ('scikit-learn'), ('Linux'), ('Bash'), ('Windows Server'), ('Cisco'),
+  ('AWS'), ('Git'), ('Vite'), ('Vitest'), ('statsmodels'), ('Matplotlib'), ('VPN');
 
 INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url, screenshot, screenshot_alt) VALUES
   ('suivi-candidatures', 'perso', 1, 'Suivi des candidatures',
    'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
    'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app',
-   '/img/suivi-candidatures-sombre.jpg', 'Tableau de bord de l''application de suivi des candidatures'),
+   '/img/suivi-candidatures-apercu.webp', 'Indicateurs et graphique hebdomadaire du tableau de bord de suivi des candidatures'),
   ('money-controller', 'perso', 2, 'Money controller : analyser et prévoir ses dépenses',
    'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
    'https://github.com/mklyann/Money-controller', NULL, NULL, NULL),

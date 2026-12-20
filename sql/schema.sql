@@ -2,8 +2,7 @@ DROP TABLE IF EXISTS result_bars, project_results, project_technologies, project
 
 CREATE TABLE technologies (
   id serial PRIMARY KEY,
-  name text NOT NULL UNIQUE,
-  banner_position int UNIQUE
+  name text NOT NULL UNIQUE
 );
 
 CREATE TABLE projects (

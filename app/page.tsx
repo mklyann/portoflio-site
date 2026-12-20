@@ -1,8 +1,9 @@
 import Effects from "@/components/Effects";
 import CopyButton from "@/components/CopyButton";
-import { getBanner, getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
+import { getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
 
 const email = "yannmoukoulou@yahoo.com";
+const interests = ["le développement web", "la data", "le machine learning", "les réseaux", "la cybersécurité"];
 
 function Letters({ text }: { text: string }) {
   return (
@@ -36,7 +37,7 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
       </div>
       {project.screenshot && (
         <div className="card-visual shot">
-          <img src={project.screenshot} alt={project.screenshot_alt ?? ""} width={1200} height={925} loading="lazy" />
+          <img src={project.screenshot} alt={project.screenshot_alt ?? ""} width={556} height={486} loading="lazy" />
         </div>
       )}
       {result && (
@@ -60,8 +61,8 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
 }
 
 export default async function Home() {
-  const [{ personal, school }, banner, experiences, skills] = await Promise.all([
-    getProjects(), getBanner(), getExperiences(), getSkills(),
+  const [{ personal, school }, experiences, skills] = await Promise.all([
+    getProjects(), getExperiences(), getSkills(),
   ]);
 
   return (
@@ -88,7 +89,9 @@ export default async function Home() {
           <p className="hero-lead">
             Étudiant en informatique à SUPINFO, à Paris.<br />
             Ce qui m&apos;intéresse :{" "}
-            <span className="rotator" aria-live="polite"><span className="rotator-word">le développement web</span></span>
+            <span className="rotator">
+              {interests.map((w, i) => <span key={w} className={i ? undefined : "on"} aria-hidden={i > 0}>{w}</span>)}
+            </span>
           </p>
           <div className="hero-actions">
             <a href="#projets" className="btn btn-solid magnetic">Voir mes projets</a>
@@ -124,12 +127,6 @@ export default async function Home() {
             ))}
           </div>
         </section>
-
-        <div className="marquee" aria-hidden>
-          <div className="marquee-track">
-            {[...banner, ...banner].map((name, i) => <span key={i}>{name}</span>)}
-          </div>
-        </div>
 
         <section id="parcours">
           <div className="section-head"><h2>Parcours</h2></div>

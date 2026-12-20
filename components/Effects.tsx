@@ -2,8 +2,6 @@
 
 import { useEffect } from "react";
 
-const words = ["le développement web", "la data", "le machine learning", "les réseaux", "la cybersécurité"];
-
 export default function Effects() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14,21 +12,15 @@ export default function Effects() {
       cleanups.push(() => target.removeEventListener(type, fn));
     };
 
-    requestAnimationFrame(() => document.body.classList.add("loaded"));
-
-    const word = document.querySelector<HTMLElement>(".rotator-word")!;
+    const words = [...document.querySelectorAll<HTMLElement>(".rotator span")];
     if (!reduced) {
       let w = 0;
       const timer = setInterval(() => {
-        word.classList.add("out");
-        setTimeout(() => {
-          w = (w + 1) % words.length;
-          word.textContent = words[w];
-          word.classList.remove("out");
-          word.classList.add("in");
-          void word.offsetWidth;
-          word.classList.remove("in");
-        }, 600);
+        const prev = words[w];
+        prev.classList.replace("on", "off");
+        setTimeout(() => prev.classList.remove("off"), 600);
+        w = (w + 1) % words.length;
+        words[w].classList.add("on");
       }, 2600);
       cleanups.push(() => clearInterval(timer));
     }
