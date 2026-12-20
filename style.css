@@ -100,6 +100,8 @@ img { display: block; max-width: 100%; }
   letter-spacing: -.035em;
 }
 
+.hero-name { cursor: default; user-select: none; }
+
 .hero-name .line { display: block; overflow: hidden; padding-bottom: .08em; }
 
 .char {
