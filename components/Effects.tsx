@@ -14,8 +14,6 @@ export default function Effects() {
       cleanups.push(() => target.removeEventListener(type, fn));
     };
 
-    requestAnimationFrame(() => document.body.classList.add("loaded"));
-
     const word = document.querySelector<HTMLElement>(".rotator-word")!;
     if (!reduced) {
       let w = 0;
