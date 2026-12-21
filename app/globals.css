@@ -6,7 +6,6 @@
   --muted: #8b8b90;
   --line: #26262b;
   --accent: #ff6a3d;
-  --accent-2: #8b7bff;
   --serif: var(--font-serif), Georgia, serif;
   --sans: var(--font-sans), system-ui, sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
@@ -40,7 +39,7 @@ img { display: block; max-width: 100%; }
   inset: 0 0 auto 0;
   height: 2px;
   z-index: 60;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   transform-origin: left;
   transform: scaleX(var(--p, 0));
 }
@@ -163,7 +162,7 @@ img { display: block; max-width: 100%; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   transform: translateY(101%);
   transition: transform .5s var(--ease);
 }
@@ -289,10 +288,7 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
   font-size: clamp(4rem, 9vw, 6.5rem);
   line-height: 1;
   letter-spacing: -.04em;
-  background: linear-gradient(110deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .big small { font-size: .45em; }
@@ -324,7 +320,7 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
   transition: transform 1.6s var(--ease) .3s;
 }
 
-.bar-row.accent i { background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition-delay: .6s; }
+.bar-row.accent i { background: var(--accent); transition-delay: .6s; }
 
 .chart.on .bar i { transform: none; }
 
