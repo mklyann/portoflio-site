@@ -117,18 +117,22 @@ img { display: block; max-width: 100%; }
 }
 
 .rotator {
-  display: inline-block;
-  position: relative;
+  display: inline-grid;
   vertical-align: top;
   overflow: hidden;
   color: var(--text);
   font-weight: 500;
 }
 
-.rotator-word { display: inline-block; transition: transform .6s var(--ease), opacity .6s; }
+.rotator span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform .6s var(--ease), opacity .6s;
+}
 
-.rotator-word.out { transform: translateY(-100%); opacity: 0; }
-.rotator-word.in { transform: translateY(100%); opacity: 0; transition: none; }
+.rotator .on { opacity: 1; transform: none; }
+.rotator .off { transform: translateY(-100%); }
 
 .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
