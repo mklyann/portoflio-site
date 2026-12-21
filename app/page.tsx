@@ -103,7 +103,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="hero-photo">
-          <img src="/photo.jpg" alt="Yann Moukoulou" width={220} height={220} />
+          <img src="/photo.webp" alt="Yann Moukoulou" width={220} height={220} />
         </div>
         <a href="#projets" className="scroll-hint" aria-label="Descendre"><span></span></a>
       </header>
