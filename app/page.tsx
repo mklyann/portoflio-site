@@ -36,7 +36,7 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
       </div>
       {project.screenshot && (
         <div className="card-visual shot">
-          <img src={project.screenshot} alt={project.screenshot_alt ?? ""} width={1200} height={925} loading="lazy" />
+          <img src={project.screenshot} alt={project.screenshot_alt ?? ""} width={556} height={486} loading="lazy" />
         </div>
       )}
       {result && (
