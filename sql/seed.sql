@@ -1,20 +1,24 @@
 INSERT INTO technologies (name) VALUES
   ('Python'), ('JavaScript'), ('TypeScript'), ('React'), ('Node.js'), ('Java'), ('PHP'), ('C/C++'),
   ('SQL'), ('pandas'), ('scikit-learn'), ('Linux'), ('Bash'), ('Windows Server'), ('Cisco'),
-  ('AWS'), ('Git'), ('Vite'), ('Vitest'), ('statsmodels'), ('Matplotlib'), ('VPN');
+  ('AWS'), ('Git'), ('Vite'), ('Vitest'), ('statsmodels'), ('Matplotlib'), ('VPN'), ('API Claude'), ('Supabase');
 
 INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url, screenshot, screenshot_alt) VALUES
   ('suivi-candidatures', 'perso', 1, 'Suivi des candidatures',
    'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
    'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app',
    '/img/suivi-candidatures-apercu.webp', 'Indicateurs et graphique hebdomadaire du tableau de bord de suivi des candidatures'),
-  ('money-controller', 'perso', 2, 'Money controller : analyser et prévoir ses dépenses',
+  ('relance-devis', 'perso', 2, 'Echo Devis',
+   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures.',
+   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app',
+   '/img/relance-devis-apercu.webp', 'Tableau de bord d''Echo Devis'),
+  ('money-controller', 'perso', 3, 'Money controller : analyser et prévoir ses dépenses',
    'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
    'https://github.com/mklyann/Money-controller', NULL, NULL, NULL),
-  ('house-price-prediction', 'perso', 3, 'Prédire le prix des logements en Californie',
+  ('house-price-prediction', 'perso', 4, 'Prédire le prix des logements en Californie',
    'À partir des 20 640 quartiers du recensement californien, j''ai prédit le prix médian des logements. Exploration, variables ajoutées (pièces par ménage, distance aux grandes villes), puis six modèles comparés en validation croisée, de la régression linéaire au gradient boosting optimisé.',
    'https://github.com/mklyann/HousePricePrediction', NULL, NULL, NULL),
-  ('titanic', 'perso', 4, 'Titanic : prédire la survie des passagers',
+  ('titanic', 'perso', 5, 'Titanic : prédire la survie des passagers',
    'À partir des données des 891 passagers du Titanic, j''ai construit un modèle qui prédit qui a survécu. Exploration des données, 20 variables préparées (titre extrait du nom, taille de la famille, pont de la cabine), puis six modèles comparés en validation croisée et optimisés avec GridSearch.',
    'https://github.com/mklyann/Titanic-SurvivalData', NULL, NULL, NULL),
   ('reseau-social', 'ecole', 1, 'Réseau social étudiant',
@@ -30,6 +34,7 @@ INSERT INTO project_technologies (project_id, technology_id, position)
 SELECT p.id, t.id, s.position
 FROM (VALUES
   ('suivi-candidatures', 'React', 1), ('suivi-candidatures', 'TypeScript', 2), ('suivi-candidatures', 'Vite', 3), ('suivi-candidatures', 'Vitest', 4),
+  ('relance-devis', 'React', 1), ('relance-devis', 'TypeScript', 2), ('relance-devis', 'Supabase', 3), ('relance-devis', 'API Claude', 4),
   ('money-controller', 'Python', 1), ('money-controller', 'pandas', 2), ('money-controller', 'scikit-learn', 3), ('money-controller', 'statsmodels', 4),
   ('house-price-prediction', 'Python', 1), ('house-price-prediction', 'pandas', 2), ('house-price-prediction', 'scikit-learn', 3), ('house-price-prediction', 'Matplotlib', 4),
   ('titanic', 'Python', 1), ('titanic', 'pandas', 2), ('titanic', 'scikit-learn', 3),
