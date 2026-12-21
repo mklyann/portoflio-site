@@ -23,13 +23,13 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
         <p>{project.description}</p>
         <p className="stack">{project.stack.join(", ")}</p>
         {project.demo_url ? (
-          <div className="demo">
+          <>
             <p className="demo-note">L&apos;application s&apos;ouvre avec des candidatures d&apos;exemple. Tout reste enregistré dans votre navigateur, rien n&apos;est envoyé.</p>
             <div className="demo-links">
               <a href={project.demo_url} className="btn btn-solid magnetic" target="_blank" rel="noopener">Tester le site</a>
               {project.repo_url && <a href={project.repo_url} className="more">Voir le code</a>}
             </div>
-          </div>
+          </>
         ) : (
           project.repo_url && <a href={project.repo_url} className="more">Voir le code</a>
         )}
@@ -80,7 +80,7 @@ export default async function Home() {
       </nav>
 
       <header className="hero" id="top">
-        <div className="hero-inner">
+        <div>
           <h1 className="hero-name" aria-label="Yann Moukoulou">
             <Letters text="Yann" />
             <Letters text="Moukoulou" />
