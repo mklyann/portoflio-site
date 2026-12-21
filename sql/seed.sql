@@ -8,7 +8,7 @@ INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_u
   ('suivi-candidatures', 'perso', 1, 'Suivi des candidatures',
    'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
    'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app',
-   '/img/suivi-candidatures-sombre.jpg', 'Tableau de bord de l''application de suivi des candidatures'),
+   '/img/suivi-candidatures-apercu.webp', 'Indicateurs et graphique hebdomadaire du tableau de bord de suivi des candidatures'),
   ('money-controller', 'perso', 2, 'Money controller : analyser et prévoir ses dépenses',
    'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
    'https://github.com/mklyann/Money-controller', NULL, NULL, NULL),
