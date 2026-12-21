@@ -1,8 +1,7 @@
-INSERT INTO technologies (name, banner_position) VALUES
-  ('Python', 1), ('JavaScript', 2), ('TypeScript', 3), ('React', 4), ('Node.js', 5), ('Java', 6),
-  ('PHP', 7), ('C/C++', 8), ('SQL', 9), ('pandas', 10), ('scikit-learn', 11), ('Linux', 12),
-  ('Bash', 13), ('Windows Server', 14), ('Cisco', 15), ('AWS', 16), ('Git', 17),
-  ('Vite', NULL), ('Vitest', NULL), ('statsmodels', NULL), ('Matplotlib', NULL), ('VPN', NULL);
+INSERT INTO technologies (name) VALUES
+  ('Python'), ('JavaScript'), ('TypeScript'), ('React'), ('Node.js'), ('Java'), ('PHP'), ('C/C++'),
+  ('SQL'), ('pandas'), ('scikit-learn'), ('Linux'), ('Bash'), ('Windows Server'), ('Cisco'),
+  ('AWS'), ('Git'), ('Vite'), ('Vitest'), ('statsmodels'), ('Matplotlib'), ('VPN');
 
 INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url, screenshot, screenshot_alt) VALUES
   ('suivi-candidatures', 'perso', 1, 'Suivi des candidatures',
