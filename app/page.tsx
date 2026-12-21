@@ -3,6 +3,7 @@ import CopyButton from "@/components/CopyButton";
 import { getBanner, getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
 
 const email = "yannmoukoulou@yahoo.com";
+const interests = ["le développement web", "la data", "le machine learning", "les réseaux", "la cybersécurité"];
 
 function Letters({ text }: { text: string }) {
   return (
@@ -88,7 +89,9 @@ export default async function Home() {
           <p className="hero-lead">
             Étudiant en informatique à SUPINFO, à Paris.<br />
             Ce qui m&apos;intéresse :{" "}
-            <span className="rotator" aria-live="polite"><span className="rotator-word">le développement web</span></span>
+            <span className="rotator">
+              {interests.map((w, i) => <span key={w} className={i ? undefined : "on"} aria-hidden={i > 0}>{w}</span>)}
+            </span>
           </p>
           <div className="hero-actions">
             <a href="#projets" className="btn btn-solid magnetic">Voir mes projets</a>
