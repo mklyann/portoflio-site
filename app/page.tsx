@@ -1,6 +1,6 @@
 import Effects from "@/components/Effects";
 import CopyButton from "@/components/CopyButton";
-import { getBanner, getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
+import { getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
 
 const email = "yannmoukoulou@yahoo.com";
 const interests = ["le développement web", "la data", "le machine learning", "les réseaux", "la cybersécurité"];
@@ -61,8 +61,8 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
 }
 
 export default async function Home() {
-  const [{ personal, school }, banner, experiences, skills] = await Promise.all([
-    getProjects(), getBanner(), getExperiences(), getSkills(),
+  const [{ personal, school }, experiences, skills] = await Promise.all([
+    getProjects(), getExperiences(), getSkills(),
   ]);
 
   return (
@@ -127,12 +127,6 @@ export default async function Home() {
             ))}
           </div>
         </section>
-
-        <div className="marquee" aria-hidden>
-          <div className="marquee-track">
-            {[...banner, ...banner].map((name, i) => <span key={i}>{name}</span>)}
-          </div>
-        </div>
 
         <section id="parcours">
           <div className="section-head"><h2>Parcours</h2></div>

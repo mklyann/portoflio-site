@@ -42,13 +42,6 @@ export async function getProjects() {
   };
 }
 
-export async function getBanner() {
-  const { rows } = await pool.query<{ name: string }>(
-    "SELECT name FROM technologies WHERE banner_position IS NOT NULL ORDER BY banner_position",
-  );
-  return rows.map((r) => r.name);
-}
-
 export async function getExperiences() {
   const { rows } = await pool.query<Experience>(`
     SELECT id, title, place, description,

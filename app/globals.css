@@ -346,34 +346,6 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 .mini p { margin: 0 0 .75rem; color: var(--muted); font-size: .95rem; }
 .mini .stack { margin: 0; }
 
-.marquee {
-  margin: 6rem calc(50% - 50vw) 0;
-  padding: 1.5rem 0;
-  border-block: 1px solid var(--line);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-.marquee span {
-  padding: 0 1.5rem;
-  font-family: var(--serif);
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  white-space: nowrap;
-}
-
-.marquee span::after { content: "/"; margin-left: 3rem; color: var(--accent); }
-
-@keyframes marquee { to { transform: translateX(-50%); } }
-
 .timeline {
   list-style: none;
   margin: 0;
