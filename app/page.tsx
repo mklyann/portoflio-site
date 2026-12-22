@@ -162,10 +162,8 @@ export default async function Home() {
           <div className="contact-actions">
             <a href={`mailto:${email}`} className="btn btn-solid btn-big magnetic">{email}</a>
             <CopyButton email={email} />
+            <a href="/CV_Yann_MOUKOULOU.pdf" className="btn btn-line magnetic">Télécharger le CV</a>
           </div>
-          <p className="contact-alt">
-            <a href="/CV_Yann_MOUKOULOU.pdf">Télécharger le CV</a>
-          </p>
         </section>
       </main>
 

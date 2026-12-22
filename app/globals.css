@@ -362,9 +362,6 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 
 .copy.done { border-color: var(--accent); color: var(--accent); }
 
-.contact-alt { font-size: .95rem; }
-.contact-alt a { text-underline-offset: 3px; }
-
 footer {
   display: flex;
   justify-content: space-between;
