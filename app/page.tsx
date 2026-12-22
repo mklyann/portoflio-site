@@ -116,16 +116,6 @@ export default async function Home() {
           <div className="section-head"><h2>Projets</h2></div>
           {personal.map((p, i) => <ProjectRow key={p.slug} project={p} reverse={i % 2 === 1} />)}
 
-          <h3 className="sub">Projets d&apos;école</h3>
-          <div className="grid">
-            {school.map((p) => (
-              <article key={p.slug} className="mini">
-                <h4>{p.title}</h4>
-                <p>{p.description}</p>
-                <p className="stack">{p.stack.join(", ")}</p>
-              </article>
-            ))}
-          </div>
         </section>
 
         <section id="parcours">
@@ -141,6 +131,12 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+          <h3 className="sub">Projets d&apos;école</h3>
+          <ul className="school">
+            {school.map((p) => (
+              <li key={p.slug}><b>{p.title}</b> {p.description}</li>
+            ))}
+          </ul>
         </section>
 
         <section id="competences">
