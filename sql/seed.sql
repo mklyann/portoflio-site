@@ -3,32 +3,30 @@ INSERT INTO technologies (name) VALUES
   ('SQL'), ('pandas'), ('scikit-learn'), ('Linux'), ('Bash'), ('Windows Server'), ('Cisco'),
   ('AWS'), ('Git'), ('Vite'), ('Vitest'), ('statsmodels'), ('Matplotlib'), ('VPN'), ('API Claude'), ('Supabase');
 
-INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url, screenshot, screenshot_alt) VALUES
-  ('suivi-candidatures', 'perso', 1, 'Suivi des candidatures',
+INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url) VALUES
+  ('relance-devis', 'perso', 1, 'Echo Devis',
+   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures. J''ai tout construit seul : l''interface en React, la base Supabase où chaque entreprise ne voit que ses devis, l''envoi quotidien planifié sur Vercel et la rédaction par l''API Claude.',
+   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app'),
+  ('suivi-candidatures', 'perso', 2, 'Suivi des candidatures',
    'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
-   'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app',
-   '/img/suivi-candidatures-apercu.webp', 'Indicateurs et graphique hebdomadaire du tableau de bord de suivi des candidatures'),
-  ('relance-devis', 'perso', 2, 'Echo Devis',
-   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures.',
-   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app',
-   '/img/relance-devis-apercu.webp', 'Tableau de bord d''Echo Devis'),
+   'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app'),
   ('money-controller', 'perso', 3, 'Money controller : analyser et prévoir ses dépenses',
    'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
-   'https://github.com/mklyann/Money-controller', NULL, NULL, NULL),
+   'https://github.com/mklyann/Money-controller', NULL),
   ('house-price-prediction', 'perso', 4, 'Prédire le prix des logements en Californie',
    'À partir des 20 640 quartiers du recensement californien, j''ai prédit le prix médian des logements. Exploration, variables ajoutées (pièces par ménage, distance aux grandes villes), puis six modèles comparés en validation croisée, de la régression linéaire au gradient boosting optimisé.',
-   'https://github.com/mklyann/HousePricePrediction', NULL, NULL, NULL),
+   'https://github.com/mklyann/HousePricePrediction', NULL),
   ('titanic', 'perso', 5, 'Titanic : prédire la survie des passagers',
    'À partir des données des 891 passagers du Titanic, j''ai construit un modèle qui prédit qui a survécu. Exploration des données, 20 variables préparées (titre extrait du nom, taille de la famille, pont de la cabine), puis six modèles comparés en validation croisée et optimisés avec GridSearch.',
-   'https://github.com/mklyann/Titanic-SurvivalData', NULL, NULL, NULL),
+   'https://github.com/mklyann/Titanic-SurvivalData', NULL),
   ('reseau-social', 'ecole', 1, 'Réseau social étudiant',
-   'Réseau interne pour étudiants et enseignants, avec profils, publications et messagerie.', NULL, NULL, NULL, NULL),
+   'Réseau interne pour étudiants et enseignants, avec profils, publications et messagerie.', NULL, NULL),
   ('site-annonces', 'ecole', 2, 'Site d''annonces',
-   'Publication et consultation d''annonces en ligne.', NULL, NULL, NULL, NULL),
+   'Publication et consultation d''annonces en ligne.', NULL, NULL),
   ('windows-server', 'ecole', 3, 'Infrastructure Windows Server',
-   'Services réseau, intégration de postes clients et VPN pour l''accès à distance, en environnement virtualisé.', NULL, NULL, NULL, NULL),
+   'Services réseau, intégration de postes clients et VPN pour l''accès à distance, en environnement virtualisé.', NULL, NULL),
   ('serveur-linux', 'ecole', 4, 'Serveur Linux',
-   'Gestion des utilisateurs, services réseau, sécurisation et automatisation des tâches d''administration.', NULL, NULL, NULL, NULL);
+   'Gestion des utilisateurs, services réseau, sécurisation et automatisation des tâches d''administration.', NULL, NULL);
 
 INSERT INTO project_technologies (project_id, technology_id, position)
 SELECT p.id, t.id, s.position
@@ -46,13 +44,29 @@ FROM (VALUES
 JOIN projects p ON p.slug = s.slug
 JOIN technologies t ON t.name = s.tech;
 
-INSERT INTO project_results (project_id, value, unit, label, note)
-SELECT p.id, r.value, r.unit, r.label, r.note
+INSERT INTO project_steps (project_id, position, label, detail)
+SELECT p.id, s.position, s.label, s.detail
 FROM (VALUES
-  ('money-controller', 132, '€', 'd''erreur moyenne par mois avec le modèle retenu, en validation glissante sur 12 mois', NULL),
-  ('house-price-prediction', 86, '%', 'de la variance des prix expliquée sur le jeu de test (R² = 0,857)', 'Erreur moyenne (RMSE) en validation croisée'),
-  ('titanic', 84, '%', 'de bonnes prédictions sur le jeu de test', NULL)
-) AS r (slug, value, unit, label, note)
+  ('relance-devis', 1, 'Jour 0', 'Le devis part chez le client'),
+  ('relance-devis', 2, 'Jour 1', 'Première relance'),
+  ('relance-devis', 3, 'Jour 3', 'Deuxième relance'),
+  ('relance-devis', 4, 'Jour 7', 'Dernière relance'),
+  ('relance-devis', 5, 'Jour 14', 'Classement proposé sans suite'),
+  ('suivi-candidatures', 1, 'À envoyer', 'Candidature préparée'),
+  ('suivi-candidatures', 2, 'Envoyée', 'Date d''envoi enregistrée'),
+  ('suivi-candidatures', 3, '10 jours', 'Relance proposée par mail sans réponse'),
+  ('suivi-candidatures', 4, 'Entretien', 'Ajouté aux entretiens à venir'),
+  ('suivi-candidatures', 5, 'Offre ou refus', 'Compté dans le taux de réponse')
+) AS s (slug, position, label, detail)
+JOIN projects p ON p.slug = s.slug;
+
+INSERT INTO project_results (project_id, value, unit, label, note, featured)
+SELECT p.id, r.value, r.unit, r.label, r.note, r.featured
+FROM (VALUES
+  ('money-controller', 132, '€', 'd''erreur moyenne par mois avec le modèle retenu, en validation glissante sur 12 mois', NULL, false),
+  ('house-price-prediction', 86, '%', 'de la variance des prix expliquée sur le jeu de test (R² = 0,857)', 'Erreur moyenne (RMSE) en validation croisée', true),
+  ('titanic', 84, '%', 'de bonnes prédictions sur le jeu de test', NULL, false)
+) AS r (slug, value, unit, label, note, featured)
 JOIN projects p ON p.slug = r.slug;
 
 INSERT INTO result_bars (project_id, position, label, width, value, highlighted)

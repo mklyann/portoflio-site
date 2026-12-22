@@ -8,13 +8,14 @@ Au-delà de son contenu, ce repo me sert à montrer deux choses : concevoir une 
 
 Le contenu du site n'est pas écrit dans le code. Les projets, le parcours et les compétences sont stockés dans PostgreSQL (hébergé chez Neon), et Next.js lit la base au moment du build pour générer une page statique. Les visiteurs ne déclenchent donc aucune requête et la base n'est jamais exposée.
 
-Le schéma (`sql/schema.sql`) compte sept tables :
+Le schéma (`sql/schema.sql`) compte huit tables :
 
 | Table | Rôle | Relation |
 | --- | --- | --- |
 | `projects` | projets personnels et projets d'école | |
 | `technologies` | chaque technologie, une seule fois | |
 | `project_technologies` | technologies utilisées par chaque projet | plusieurs-à-plusieurs entre `projects` et `technologies` |
+| `project_steps` | étapes affichées à côté d'une application | un-à-plusieurs avec `projects` |
 | `project_results` | chiffre principal d'un projet de data science | un-à-un avec `projects` |
 | `result_bars` | barres de comparaison des modèles | un-à-plusieurs avec `project_results` |
 | `experiences` | parcours scolaire et stages | |
@@ -48,6 +49,6 @@ components/              les animations et le bouton pour copier l'adresse mail
 lib/db.ts                les requêtes SQL
 sql/                     le schéma et les données
 scripts/db-setup.mjs     crée les tables et insère les données
-public/                  photo, CV et captures des projets
+public/                  photo et CV
 .github/workflows/       intégration et déploiement continus
 ```

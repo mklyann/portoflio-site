@@ -35,15 +35,21 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
           project.repo_url && <a href={project.repo_url} className="more">Voir le code</a>
         )}
       </div>
-      {project.screenshot && (
-        <div className="card-visual shot">
-          <img src={project.screenshot} alt={project.screenshot_alt ?? ""} width={556} height={486} loading="lazy" />
-        </div>
+      {project.steps.length > 0 && (
+        <ol className="card-visual steps">
+          {project.steps.map((s) => <li key={s.label}><b>{s.label}</b><span>{s.detail}</span></li>)}
+        </ol>
       )}
       {result && (
         <div className="card-visual chart" data-chart>
-          <p className="big"><span data-count={result.value}>0</span><small>{result.unit}</small></p>
-          <p className="big-label">{result.label}</p>
+          {result.featured ? (
+            <>
+              <p className="big"><span data-count={result.value}>0</span><small>{result.unit}</small></p>
+              <p className="big-label">{result.label}</p>
+            </>
+          ) : (
+            <p className="result-line"><b>{result.value} {result.unit}</b> {result.label}</p>
+          )}
           <div className="bars">
             {result.bars.map((bar) => (
               <div key={bar.label} className={bar.highlighted ? "bar-row accent" : "bar-row"}>
@@ -88,6 +94,7 @@ export default async function Home() {
           </h1>
           <p className="hero-lead">
             Étudiant en informatique à SUPINFO, à Paris.<br />
+            <span className="hero-goal">Je cherche une alternance pour l&apos;année 2027-2028.</span><br />
             Ce qui m&apos;intéresse :{" "}
             <span className="rotator">
               {interests.map((w, i) => <span key={w} className={i ? undefined : "on"} aria-hidden={i > 0}>{w}</span>)}
@@ -108,7 +115,6 @@ export default async function Home() {
         <div className="hero-photo">
           <img src="/photo.webp" alt="Yann Moukoulou" width={220} height={220} />
         </div>
-        <a href="#projets" className="scroll-hint" aria-label="Descendre"><span></span></a>
       </header>
 
       <main>
@@ -116,16 +122,6 @@ export default async function Home() {
           <div className="section-head"><h2>Projets</h2></div>
           {personal.map((p, i) => <ProjectRow key={p.slug} project={p} reverse={i % 2 === 1} />)}
 
-          <h3 className="sub">Projets d&apos;école</h3>
-          <div className="grid">
-            {school.map((p) => (
-              <article key={p.slug} className="mini">
-                <h4>{p.title}</h4>
-                <p>{p.description}</p>
-                <p className="stack">{p.stack.join(", ")}</p>
-              </article>
-            ))}
-          </div>
         </section>
 
         <section id="parcours">
@@ -141,6 +137,12 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+          <h3 className="sub">Projets d&apos;école</h3>
+          <ul className="school">
+            {school.map((p) => (
+              <li key={p.slug}><b>{p.title}</b> {p.description}</li>
+            ))}
+          </ul>
         </section>
 
         <section id="competences">
@@ -161,7 +163,6 @@ export default async function Home() {
             <CopyButton email={email} />
           </div>
           <p className="contact-alt">
-            <a href="tel:+33669935148" className="nowrap">06 69 93 51 48</a><br />
             <a href="/CV_Yann_MOUKOULOU.pdf">Télécharger le CV</a>
           </p>
         </section>
