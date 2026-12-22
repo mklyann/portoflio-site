@@ -160,7 +160,6 @@ export default async function Home() {
             <CopyButton email={email} />
           </div>
           <p className="contact-alt">
-            <a href="tel:+33669935148" className="nowrap">06 69 93 51 48</a><br />
             <a href="/CV_Yann_MOUKOULOU.pdf">Télécharger le CV</a>
           </p>
         </section>
