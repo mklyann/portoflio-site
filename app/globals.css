@@ -404,6 +404,7 @@ footer a { text-decoration: none; }
   .nav-links { display: none; }
   .nav { gap: 1rem; }
   section { padding-top: 5rem; }
+  .rotator { display: grid; }
   .bar-row { grid-template-columns: 1fr 3.5rem; }
   .bar-row span { grid-column: 1 / -1; margin-bottom: -.4rem; }
   .timeline li, .skills > div { grid-template-columns: 1fr; gap: .2rem; }
