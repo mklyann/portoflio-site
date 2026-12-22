@@ -321,6 +321,8 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
   font-size: 1.6rem;
 }
 
+.sub-note { margin: -1rem 0 1rem; color: var(--muted); }
+
 .school { margin: 0; padding: 0; list-style: none; color: var(--muted); }
 .school li { padding: .75rem 0; border-top: 1px solid var(--line); }
 .school b { color: var(--text); font-weight: 600; margin-right: .4rem; }

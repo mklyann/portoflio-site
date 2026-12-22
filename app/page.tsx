@@ -67,7 +67,7 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
 }
 
 export default async function Home() {
-  const [{ personal, school }, experiences, skills] = await Promise.all([
+  const [{ personal, exercises, school }, experiences, skills] = await Promise.all([
     getProjects(), getExperiences(), getSkills(),
   ]);
 
@@ -121,6 +121,10 @@ export default async function Home() {
         <section id="projets">
           <div className="section-head"><h2>Projets</h2></div>
           {personal.map((p, i) => <ProjectRow key={p.slug} project={p} reverse={i % 2 === 1} />)}
+
+          <h3 className="sub">Exercices classiques</h3>
+          <p className="sub-note">Deux jeux de données connus, pour pratiquer la démarche complète.</p>
+          {exercises.map((p, i) => <ProjectRow key={p.slug} project={p} reverse={i % 2 === 1} />)}
 
         </section>
 
