@@ -88,6 +88,7 @@ export default async function Home() {
           </h1>
           <p className="hero-lead">
             Étudiant en informatique à SUPINFO, à Paris.<br />
+            <span className="hero-goal">Je cherche une alternance pour l&apos;année 2027-2028.</span><br />
             Ce qui m&apos;intéresse :{" "}
             <span className="rotator">
               {interests.map((w, i) => <span key={w} className={i ? undefined : "on"} aria-hidden={i > 0}>{w}</span>)}
