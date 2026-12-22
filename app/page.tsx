@@ -79,7 +79,7 @@ export default async function Home() {
         <div className="nav-links">
           <a href="#projets">Projets</a>
           <a href="#parcours">Parcours</a>
-          <a href="#competences">Compétences</a>
+          <a href="#competences" className="wide">Compétences</a>
           <a href="#contact">Contact</a>
         </div>
         <a href="/CV_Yann_MOUKOULOU.pdf" className="nav-cv">CV</a>
