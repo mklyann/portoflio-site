@@ -3,17 +3,6 @@ import CopyButton from "@/components/CopyButton";
 import { getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
 
 const email = "yannmoukoulou@yahoo.com";
-const interests = ["le développement web", "la data", "le machine learning", "les réseaux", "la cybersécurité"];
-
-function Letters({ text }: { text: string }) {
-  return (
-    <span className="line">
-      {[...text].map((c, i) => (
-        <span key={i} className="char" style={{ "--i": i } as React.CSSProperties}>{c}</span>
-      ))}
-    </span>
-  );
-}
 
 function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }) {
   const { result } = project;
@@ -44,7 +33,7 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
         <div className="card-visual chart" data-chart>
           {result.featured ? (
             <>
-              <p className="big"><span data-count={result.value}>0</span><small>{result.unit}</small></p>
+              <p className="big">{result.value}<small>{result.unit}</small></p>
               <p className="big-label">{result.label}</p>
             </>
           ) : (
@@ -67,7 +56,7 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
 }
 
 export default async function Home() {
-  const [{ personal, school }, experiences, skills] = await Promise.all([
+  const [{ personal, exercises, school }, experiences, skills] = await Promise.all([
     getProjects(), getExperiences(), getSkills(),
   ]);
 
@@ -80,28 +69,27 @@ export default async function Home() {
         <div className="nav-links">
           <a href="#projets">Projets</a>
           <a href="#parcours">Parcours</a>
-          <a href="#competences">Compétences</a>
+          <a href="#competences" className="wide">Compétences</a>
           <a href="#contact">Contact</a>
+          <a href="/services" className="wide">Services</a>
         </div>
         <a href="/CV_Yann_MOUKOULOU.pdf" className="nav-cv">CV</a>
       </nav>
 
       <header className="hero" id="top">
         <div>
-          <h1 className="hero-name" aria-label="Yann Moukoulou">
-            <Letters text="Yann" />
-            <Letters text="Moukoulou" />
+          <h1 className="hero-name">
+            <span className="line">Yann</span>
+            <span className="line">Moukoulou</span>
           </h1>
           <p className="hero-lead">
-            Étudiant en informatique à SUPINFO, à Paris.<br />
-            <span className="hero-goal">Je cherche une alternance pour l&apos;année 2027-2028.</span><br />
-            Ce qui m&apos;intéresse :{" "}
-            <span className="rotator">
-              {interests.map((w, i) => <span key={w} className={i ? undefined : "on"} aria-hidden={i > 0}>{w}</span>)}
-            </span>
+            <span className="hero-goal">Alternant Data / IA, rentrée 2027</span><br />
+            En dernière année du Bachelor Data et IA à l&apos;ECE Paris.<br />
+            Je cherche une alternance en Île-de-France à partir de septembre 2027.
           </p>
           <div className="hero-actions">
             <a href="#projets" className="btn btn-solid magnetic">Voir mes projets</a>
+            <a href="#contact" className="btn btn-line magnetic">Me contacter</a>
             <a href="https://github.com/mklyann" className="btn btn-line magnetic">
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
               GitHub
@@ -121,6 +109,10 @@ export default async function Home() {
         <section id="projets">
           <div className="section-head"><h2>Projets</h2></div>
           {personal.map((p, i) => <ProjectRow key={p.slug} project={p} reverse={i % 2 === 1} />)}
+
+          <h3 className="sub">Exercices classiques</h3>
+          <p className="sub-note">Deux jeux de données connus, pour pratiquer la démarche complète.</p>
+          {exercises.map((p, i) => <ProjectRow key={p.slug} project={p} reverse={i % 2 === 1} />)}
 
         </section>
 
@@ -157,14 +149,13 @@ export default async function Home() {
         <section id="contact" className="contact">
           <div className="section-head"><h2>Contact</h2></div>
           <p className="contact-title">Je cherche une alternance pour l&apos;année 2027-2028.</p>
-          <p>Développement, data ou cybersécurité : si vous avez un poste, écrivez-moi.</p>
+          <p>Un poste en data ou en IA : écrivez-moi.</p>
+          <p>Vous êtes une agence ? <a href="/services" className="more">Voir les automatisations en marque blanche</a></p>
           <div className="contact-actions">
             <a href={`mailto:${email}`} className="btn btn-solid btn-big magnetic">{email}</a>
             <CopyButton email={email} />
+            <a href="/CV_Yann_MOUKOULOU.pdf" className="btn btn-line magnetic">Télécharger le CV</a>
           </div>
-          <p className="contact-alt">
-            <a href="/CV_Yann_MOUKOULOU.pdf">Télécharger le CV</a>
-          </p>
         </section>
       </main>
 

@@ -7,7 +7,7 @@ const serif = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable:
 
 export const metadata: Metadata = {
   title: "Yann Moukoulou",
-  description: "Yann Moukoulou, étudiant en informatique à SUPINFO Paris. Projets, parcours et contact.",
+  description: "Yann Moukoulou, en Bachelor Data et IA à l'ECE Paris, cherche une alternance data et IA pour la rentrée 2027.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

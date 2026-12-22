@@ -4,19 +4,19 @@ INSERT INTO technologies (name) VALUES
   ('AWS'), ('Git'), ('Vite'), ('Vitest'), ('statsmodels'), ('Matplotlib'), ('VPN'), ('API Claude'), ('Supabase');
 
 INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url) VALUES
-  ('relance-devis', 'perso', 1, 'Echo Devis',
-   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures. J''ai tout construit seul : l''interface en React, la base Supabase où chaque entreprise ne voit que ses devis, l''envoi quotidien planifié sur Vercel et la rédaction par l''API Claude.',
-   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app'),
-  ('suivi-candidatures', 'perso', 2, 'Suivi des candidatures',
-   'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
-   'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app'),
-  ('money-controller', 'perso', 3, 'Money controller : analyser et prévoir ses dépenses',
+  ('money-controller', 'perso', 1, 'Money controller : analyser et prévoir ses dépenses',
    'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
    'https://github.com/mklyann/Money-controller', NULL),
-  ('house-price-prediction', 'perso', 4, 'Prédire le prix des logements en Californie',
+  ('relance-devis', 'perso', 2, 'Echo Devis',
+   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures. J''ai tout construit seul : l''interface en React, la base Supabase où chaque entreprise ne voit que ses devis, l''envoi quotidien planifié sur Vercel et la rédaction par l''API Claude.',
+   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app'),
+  ('suivi-candidatures', 'perso', 3, 'Suivi des candidatures',
+   'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
+   'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app'),
+  ('house-price-prediction', 'exercice', 1, 'Prédire le prix des logements en Californie',
    'À partir des 20 640 quartiers du recensement californien, j''ai prédit le prix médian des logements. Exploration, variables ajoutées (pièces par ménage, distance aux grandes villes), puis six modèles comparés en validation croisée, de la régression linéaire au gradient boosting optimisé.',
    'https://github.com/mklyann/HousePricePrediction', NULL),
-  ('titanic', 'perso', 5, 'Titanic : prédire la survie des passagers',
+  ('titanic', 'exercice', 2, 'Titanic : prédire la survie des passagers',
    'À partir des données des 891 passagers du Titanic, j''ai construit un modèle qui prédit qui a survécu. Exploration des données, 20 variables préparées (titre extrait du nom, taille de la famille, pont de la cabine), puis six modèles comparés en validation croisée et optimisés avec GridSearch.',
    'https://github.com/mklyann/Titanic-SurvivalData', NULL),
   ('reseau-social', 'ecole', 1, 'Réseau social étudiant',
@@ -86,6 +86,7 @@ FROM (VALUES
 JOIN projects p ON p.slug = b.slug;
 
 INSERT INTO experiences (start_year, end_year, title, place, description) VALUES
+  (2026, 2027, 'ECE Paris', 'Paris', 'Dernière année du Bachelor Data et IA, diplôme prévu en 2027.'),
   (2025, 2026, 'SUPINFO', 'Paris', 'Bachelor informatique : algorithmique, réseaux (CCNA), C++, Linux (LPIC-1), React, statistiques, théorie des graphes.'),
   (2024, 2025, 'Étudiant ambassadeur', 'ESIEA', 'Salons, journées portes ouvertes, accompagnement des futurs étudiants.'),
   (2023, 2025, 'ESIEA', 'Ivry-sur-Seine', 'Développement web (PHP, JavaScript), cloud (AWS), Java.'),
