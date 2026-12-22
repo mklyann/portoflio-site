@@ -41,7 +41,8 @@ export default function Effects() {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add("on");
-        countUp(e.target.querySelector<HTMLElement>("[data-count]")!);
+        const n = e.target.querySelector<HTMLElement>("[data-count]");
+        if (n) countUp(n);
         once.unobserve(e.target);
       });
     }, { threshold: 0.5 });

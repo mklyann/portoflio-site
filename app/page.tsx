@@ -42,8 +42,14 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
       )}
       {result && (
         <div className="card-visual chart" data-chart>
-          <p className="big"><span data-count={result.value}>0</span><small>{result.unit}</small></p>
-          <p className="big-label">{result.label}</p>
+          {result.featured ? (
+            <>
+              <p className="big"><span data-count={result.value}>0</span><small>{result.unit}</small></p>
+              <p className="big-label">{result.label}</p>
+            </>
+          ) : (
+            <p className="result-line"><b>{result.value} {result.unit}</b> {result.label}</p>
+          )}
           <div className="bars">
             {result.bars.map((bar) => (
               <div key={bar.label} className={bar.highlighted ? "bar-row accent" : "bar-row"}>

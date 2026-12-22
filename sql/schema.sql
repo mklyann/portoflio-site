@@ -33,7 +33,8 @@ CREATE TABLE project_results (
   value int NOT NULL,
   unit text NOT NULL,
   label text NOT NULL,
-  note text
+  note text,
+  featured boolean NOT NULL DEFAULT false
 );
 
 CREATE TABLE result_bars (

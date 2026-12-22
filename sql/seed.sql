@@ -46,13 +46,13 @@ FROM (VALUES
 JOIN projects p ON p.slug = s.slug
 JOIN technologies t ON t.name = s.tech;
 
-INSERT INTO project_results (project_id, value, unit, label, note)
-SELECT p.id, r.value, r.unit, r.label, r.note
+INSERT INTO project_results (project_id, value, unit, label, note, featured)
+SELECT p.id, r.value, r.unit, r.label, r.note, r.featured
 FROM (VALUES
-  ('money-controller', 132, '€', 'd''erreur moyenne par mois avec le modèle retenu, en validation glissante sur 12 mois', NULL),
-  ('house-price-prediction', 86, '%', 'de la variance des prix expliquée sur le jeu de test (R² = 0,857)', 'Erreur moyenne (RMSE) en validation croisée'),
-  ('titanic', 84, '%', 'de bonnes prédictions sur le jeu de test', NULL)
-) AS r (slug, value, unit, label, note)
+  ('money-controller', 132, '€', 'd''erreur moyenne par mois avec le modèle retenu, en validation glissante sur 12 mois', NULL, false),
+  ('house-price-prediction', 86, '%', 'de la variance des prix expliquée sur le jeu de test (R² = 0,857)', 'Erreur moyenne (RMSE) en validation croisée', true),
+  ('titanic', 84, '%', 'de bonnes prédictions sur le jeu de test', NULL, false)
+) AS r (slug, value, unit, label, note, featured)
 JOIN projects p ON p.slug = r.slug;
 
 INSERT INTO result_bars (project_id, position, label, width, value, highlighted)

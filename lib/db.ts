@@ -14,7 +14,7 @@ export type Project = {
   screenshot: string | null;
   screenshot_alt: string | null;
   stack: string[];
-  result: { value: number; unit: string; label: string; note: string | null; bars: Bar[] } | null;
+  result: { value: number; unit: string; label: string; note: string | null; featured: boolean; bars: Bar[] } | null;
 };
 
 export type Experience = { id: number; period: string; title: string; place: string; description: string | null };
@@ -27,7 +27,7 @@ export async function getProjects() {
          FROM project_technologies pt JOIN technologies t ON t.id = pt.technology_id
         WHERE pt.project_id = p.id) AS stack,
       (SELECT json_build_object(
-          'value', r.value, 'unit', r.unit, 'label', r.label, 'note', r.note,
+          'value', r.value, 'unit', r.unit, 'label', r.label, 'note', r.note, 'featured', r.featured,
           'bars', (SELECT coalesce(json_agg(json_build_object(
                      'label', b.label, 'width', b.width, 'value', b.value, 'highlighted', b.highlighted)
                    ORDER BY b.position), '[]')
