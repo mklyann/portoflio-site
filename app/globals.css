@@ -8,7 +8,6 @@
   --accent: #ff6a3d;
   --serif: var(--font-serif), Georgia, serif;
   --sans: var(--font-sans), system-ui, sans-serif;
-  --mono: var(--font-mono), ui-monospace, monospace;
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
 
@@ -236,7 +235,7 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 
 .card-text p { color: var(--muted); }
 
-.stack { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.stack { font-size: .85rem; color: var(--muted); }
 
 .more {
   display: inline-flex;
@@ -281,7 +280,7 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
   color: var(--muted);
 }
 
-.bar-row b { font-family: var(--mono); font-weight: 500; text-align: right; color: var(--text); }
+.bar-row b { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; color: var(--text); }
 
 .bar { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
 
@@ -334,7 +333,7 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
   padding: 0 0 2.5rem;
 }
 
-.date { font-family: var(--mono); font-size: .85rem; color: var(--muted); padding-top: .15rem; }
+.date { font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--muted); padding-top: .15rem; }
 
 .timeline h4 { margin: 0 0 .25rem; font-size: 1.15rem; font-weight: 600; }
 .timeline h4 span { font-weight: 400; color: var(--muted); }
