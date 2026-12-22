@@ -24,7 +24,7 @@ export default function Effects() {
 
     const progress = document.querySelector<HTMLElement>(".progress")!;
     const nav = document.querySelector<HTMLElement>(".nav")!;
-    const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav-links a")];
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav-links a[href^=\"#\"]")];
     const sections = links.map((a) => document.querySelector(a.getAttribute("href")!)!);
     let lastY = scrollY;
 

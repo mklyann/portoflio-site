@@ -71,6 +71,7 @@ export default async function Home() {
           <a href="#parcours">Parcours</a>
           <a href="#competences" className="wide">Compétences</a>
           <a href="#contact">Contact</a>
+          <a href="/services" className="wide">Services</a>
         </div>
         <a href="/CV_Yann_MOUKOULOU.pdf" className="nav-cv">CV</a>
       </nav>
@@ -149,6 +150,7 @@ export default async function Home() {
           <div className="section-head"><h2>Contact</h2></div>
           <p className="contact-title">Je cherche une alternance pour l&apos;année 2027-2028.</p>
           <p>Un poste en data ou en IA : écrivez-moi.</p>
+          <p>Vous êtes une agence ? <a href="/services" className="more">Voir les automatisations en marque blanche</a></p>
           <div className="contact-actions">
             <a href={`mailto:${email}`} className="btn btn-solid btn-big magnetic">{email}</a>
             <CopyButton email={email} />
