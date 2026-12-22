@@ -12,19 +12,6 @@ export default function Effects() {
       cleanups.push(() => target.removeEventListener(type, fn));
     };
 
-    const words = [...document.querySelectorAll<HTMLElement>(".rotator span")];
-    if (!reduced) {
-      let w = 0;
-      const timer = setInterval(() => {
-        const prev = words[w];
-        prev.classList.replace("on", "off");
-        setTimeout(() => prev.classList.remove("off"), 600);
-        w = (w + 1) % words.length;
-        words[w].classList.add("on");
-      }, 2600);
-      cleanups.push(() => clearInterval(timer));
-    }
-
     const countUp = (el: HTMLElement) => {
       const target = Number(el.dataset.count);
       if (reduced) { el.textContent = String(target); return; }

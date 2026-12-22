@@ -3,7 +3,6 @@ import CopyButton from "@/components/CopyButton";
 import { getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
 
 const email = "yannmoukoulou@yahoo.com";
-const interests = ["le développement web", "la data", "le machine learning", "les réseaux", "la cybersécurité"];
 
 function Letters({ text }: { text: string }) {
   return (
@@ -95,10 +94,7 @@ export default async function Home() {
           <p className="hero-lead">
             Étudiant en informatique à SUPINFO, à Paris.<br />
             <span className="hero-goal">Je cherche une alternance pour l&apos;année 2027-2028.</span><br />
-            Ce qui m&apos;intéresse :{" "}
-            <span className="rotator">
-              {interests.map((w, i) => <span key={w} className={i ? undefined : "on"} aria-hidden={i > 0}>{w}</span>)}
-            </span>
+            Ce qui m&apos;intéresse : la data et l&apos;IA.
           </p>
           <div className="hero-actions">
             <a href="#projets" className="btn btn-solid magnetic">Voir mes projets</a>
@@ -161,7 +157,7 @@ export default async function Home() {
         <section id="contact" className="contact">
           <div className="section-head"><h2>Contact</h2></div>
           <p className="contact-title">Je cherche une alternance pour l&apos;année 2027-2028.</p>
-          <p>Développement, data ou cybersécurité : si vous avez un poste, écrivez-moi.</p>
+          <p>Un poste en data ou en IA : écrivez-moi.</p>
           <div className="contact-actions">
             <a href={`mailto:${email}`} className="btn btn-solid btn-big magnetic">{email}</a>
             <CopyButton email={email} />
