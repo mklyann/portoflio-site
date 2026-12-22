@@ -11,8 +11,7 @@ export type Project = {
   description: string;
   repo_url: string | null;
   demo_url: string | null;
-  screenshot: string | null;
-  screenshot_alt: string | null;
+  steps: { label: string; detail: string }[];
   stack: string[];
   result: { value: number; unit: string; label: string; note: string | null; featured: boolean; bars: Bar[] } | null;
 };
@@ -22,7 +21,9 @@ export type SkillGroup = { name: string; items: string };
 
 export async function getProjects() {
   const { rows } = await pool.query<Project>(`
-    SELECT p.slug, p.kind, p.title, p.description, p.repo_url, p.demo_url, p.screenshot, p.screenshot_alt,
+    SELECT p.slug, p.kind, p.title, p.description, p.repo_url, p.demo_url,
+      (SELECT coalesce(json_agg(json_build_object('label', s.label, 'detail', s.detail) ORDER BY s.position), '[]')
+         FROM project_steps s WHERE s.project_id = p.id) AS steps,
       (SELECT coalesce(array_agg(t.name ORDER BY pt.position), '{}')
          FROM project_technologies pt JOIN technologies t ON t.id = pt.technology_id
         WHERE pt.project_id = p.id) AS stack,

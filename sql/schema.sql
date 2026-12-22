@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS result_bars, project_results, project_technologies, projects, technologies, experiences, skill_groups CASCADE;
+DROP TABLE IF EXISTS project_steps, result_bars, project_results, project_technologies, projects, technologies, experiences, skill_groups CASCADE;
 
 CREATE TABLE technologies (
   id serial PRIMARY KEY,
@@ -14,10 +14,7 @@ CREATE TABLE projects (
   description text NOT NULL,
   repo_url text,
   demo_url text,
-  screenshot text,
-  screenshot_alt text,
-  UNIQUE (kind, position),
-  CHECK ((screenshot IS NULL) = (screenshot_alt IS NULL))
+  UNIQUE (kind, position)
 );
 
 CREATE TABLE project_technologies (
@@ -26,6 +23,14 @@ CREATE TABLE project_technologies (
   position int NOT NULL,
   PRIMARY KEY (project_id, technology_id),
   UNIQUE (project_id, position)
+);
+
+CREATE TABLE project_steps (
+  project_id int NOT NULL REFERENCES projects ON DELETE CASCADE,
+  position int NOT NULL,
+  label text NOT NULL,
+  detail text NOT NULL,
+  PRIMARY KEY (project_id, position)
 );
 
 CREATE TABLE project_results (

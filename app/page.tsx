@@ -35,10 +35,10 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
           project.repo_url && <a href={project.repo_url} className="more">Voir le code</a>
         )}
       </div>
-      {project.screenshot && (
-        <div className="card-visual shot">
-          <img src={project.screenshot} alt={project.screenshot_alt ?? ""} width={556} height={486} loading="lazy" />
-        </div>
+      {project.steps.length > 0 && (
+        <ol className="card-visual steps">
+          {project.steps.map((s) => <li key={s.label}><b>{s.label}</b><span>{s.detail}</span></li>)}
+        </ol>
       )}
       {result && (
         <div className="card-visual chart" data-chart>

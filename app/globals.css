@@ -306,9 +306,11 @@ section { padding: 7rem 0 2rem; scroll-margin-top: 2rem; }
 
 .chart.on .bar i { transform: none; }
 
-.shot { padding: 0; overflow: hidden; align-self: center; border: 1px solid var(--line); }
-
-.shot img { width: 100%; height: auto; }
+.steps { margin: 0; list-style: none; align-self: center; }
+.steps li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; }
+.steps b { color: var(--accent); font-weight: 600; }
+.steps span { color: var(--muted); }
 
 .bars-note { margin: .4rem 0 0; font-size: .8rem; color: var(--muted); }
 
@@ -405,6 +407,7 @@ footer a { text-decoration: none; }
   .nav { gap: 1rem; }
   section { padding-top: 5rem; }
   .rotator { display: grid; }
+  .steps li { grid-template-columns: 5.5rem 1fr; }
   .bar-row { grid-template-columns: 1fr 3.5rem; }
   .bar-row span { grid-column: 1 / -1; margin-bottom: -.4rem; }
   .timeline li, .skills > div { grid-template-columns: 1fr; gap: .2rem; }
