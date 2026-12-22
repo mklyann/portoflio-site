@@ -105,7 +105,7 @@ img { display: block; max-width: 100%; }
   color: var(--muted);
 }
 
-.hero-goal { color: var(--text); }
+.hero-goal { color: var(--text); font-weight: 500; }
 
 .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 

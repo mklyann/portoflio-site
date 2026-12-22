@@ -82,9 +82,9 @@ export default async function Home() {
             <span className="line">Moukoulou</span>
           </h1>
           <p className="hero-lead">
-            Étudiant en informatique à SUPINFO, à Paris.<br />
-            <span className="hero-goal">Je cherche une alternance pour l&apos;année 2027-2028.</span><br />
-            Ce qui m&apos;intéresse : la data et l&apos;IA.
+            <span className="hero-goal">Alternant Data / IA, rentrée 2027</span><br />
+            En dernière année du Bachelor Data et IA à l&apos;ECE Paris.<br />
+            Je cherche une alternance en Île-de-France à partir de septembre 2027.
           </p>
           <div className="hero-actions">
             <a href="#projets" className="btn btn-solid magnetic">Voir mes projets</a>

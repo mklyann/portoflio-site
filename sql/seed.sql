@@ -86,6 +86,7 @@ FROM (VALUES
 JOIN projects p ON p.slug = b.slug;
 
 INSERT INTO experiences (start_year, end_year, title, place, description) VALUES
+  (2026, 2027, 'ECE Paris', 'Paris', 'Dernière année du Bachelor Data et IA, diplôme prévu en 2027.'),
   (2025, 2026, 'SUPINFO', 'Paris', 'Bachelor informatique : algorithmique, réseaux (CCNA), C++, Linux (LPIC-1), React, statistiques, théorie des graphes.'),
   (2024, 2025, 'Étudiant ambassadeur', 'ESIEA', 'Salons, journées portes ouvertes, accompagnement des futurs étudiants.'),
   (2023, 2025, 'ESIEA', 'Ivry-sur-Seine', 'Développement web (PHP, JavaScript), cloud (AWS), Java.'),
