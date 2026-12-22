@@ -4,16 +4,6 @@ import { getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
 
 const email = "yannmoukoulou@yahoo.com";
 
-function Letters({ text }: { text: string }) {
-  return (
-    <span className="line">
-      {[...text].map((c, i) => (
-        <span key={i} className="char" style={{ "--i": i } as React.CSSProperties}>{c}</span>
-      ))}
-    </span>
-  );
-}
-
 function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }) {
   const { result } = project;
   return (
@@ -87,9 +77,9 @@ export default async function Home() {
 
       <header className="hero" id="top">
         <div>
-          <h1 className="hero-name" aria-label="Yann Moukoulou">
-            <Letters text="Yann" />
-            <Letters text="Moukoulou" />
+          <h1 className="hero-name">
+            <span className="line">Yann</span>
+            <span className="line">Moukoulou</span>
           </h1>
           <p className="hero-lead">
             Étudiant en informatique à SUPINFO, à Paris.<br />
