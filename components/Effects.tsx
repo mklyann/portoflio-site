@@ -12,24 +12,10 @@ export default function Effects() {
       cleanups.push(() => target.removeEventListener(type, fn));
     };
 
-    const countUp = (el: HTMLElement) => {
-      const target = Number(el.dataset.count);
-      if (reduced) { el.textContent = String(target); return; }
-      const start = performance.now();
-      const tick = (now: number) => {
-        const k = Math.min((now - start) / 1600, 1);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
     const once = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add("on");
-        const n = e.target.querySelector<HTMLElement>("[data-count]");
-        if (n) countUp(n);
         once.unobserve(e.target);
       });
     }, { threshold: 0.5 });
