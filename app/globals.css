@@ -185,31 +185,6 @@ img { display: block; max-width: 100%; }
   border-radius: 50%;
 }
 
-.scroll-hint {
-  position: absolute;
-  left: 50%; bottom: 2rem;
-  width: 22px; height: 36px;
-  margin-left: -11px;
-  border: 1px solid var(--muted);
-  border-radius: 12px;
-}
-
-.scroll-hint span {
-  position: absolute;
-  left: 50%; top: 7px;
-  width: 3px; height: 7px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--text);
-  animation: wheel 1.8s var(--ease) infinite;
-}
-
-@keyframes wheel {
-  0% { transform: translateY(0); opacity: 1; }
-  70% { transform: translateY(12px); opacity: 0; }
-  100% { opacity: 0; }
-}
-
 main {
   max-width: 72rem;
   margin: 0 auto;
@@ -422,7 +397,6 @@ footer a { text-decoration: none; }
   .project { grid-template-columns: 1fr; gap: 1.5rem; }
   .reverse .card-text { order: 0; }
   .grid { grid-template-columns: 1fr; }
-  .scroll-hint { display: none; }
 }
 
 @media (max-width: 640px) {
