@@ -4,14 +4,14 @@ INSERT INTO technologies (name) VALUES
   ('AWS'), ('Git'), ('Vite'), ('Vitest'), ('statsmodels'), ('Matplotlib'), ('VPN'), ('API Claude'), ('Supabase');
 
 INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url, screenshot, screenshot_alt) VALUES
-  ('suivi-candidatures', 'perso', 1, 'Suivi des candidatures',
+  ('relance-devis', 'perso', 1, 'Echo Devis',
+   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures. J''ai tout construit seul : l''interface en React, la base Supabase où chaque entreprise ne voit que ses devis, l''envoi quotidien planifié sur Vercel et la rédaction par l''API Claude.',
+   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app',
+   '/img/relance-devis-apercu.webp', 'Tableau de bord d''Echo Devis'),
+  ('suivi-candidatures', 'perso', 2, 'Suivi des candidatures',
    'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
    'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app',
    '/img/suivi-candidatures-apercu.webp', 'Indicateurs et graphique hebdomadaire du tableau de bord de suivi des candidatures'),
-  ('relance-devis', 'perso', 2, 'Echo Devis',
-   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures.',
-   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app',
-   '/img/relance-devis-apercu.webp', 'Tableau de bord d''Echo Devis'),
   ('money-controller', 'perso', 3, 'Money controller : analyser et prévoir ses dépenses',
    'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
    'https://github.com/mklyann/Money-controller', NULL, NULL, NULL),
