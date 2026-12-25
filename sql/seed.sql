@@ -5,7 +5,7 @@ INSERT INTO technologies (name) VALUES
 
 INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_url) VALUES
   ('money-controller', 'perso', 1, 'Money controller : analyser et prévoir ses dépenses',
-   'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
+   'Près de quatre ans de relevés bancaires fictifs, générés sur le modèle d''un budget étudiant, puis nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
    'https://github.com/mklyann/Money-controller', NULL),
   ('echodevis', 'produit', 1, 'La relance de devis qui obtient enfin une réponse',
    'Beaucoup de devis restent sans réponse parce que personne ne relance le client. ÉchoDevis repère les devis en attente et prépare les relances au nom de l''artisan, avec son logo et sa couleur. Il relit, il envoie, et un clic arrête tout quand le client a répondu.',
