@@ -372,6 +372,8 @@ footer {
 footer a { text-decoration: none; }
 
 @media (max-width: 860px) {
+  .nav { gap: .5rem; }
+  .nav-links a { padding: .35rem .45rem; }
   .hero { grid-template-columns: 1fr; padding-top: 6rem; gap: 2rem; }
   .hero-photo { order: -1; width: 130px; }
   .project { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -379,8 +381,6 @@ footer a { text-decoration: none; }
 }
 
 @media (max-width: 640px) {
-  .nav { gap: .5rem; }
-  .nav-links a { padding: .35rem .45rem; }
   .nav-links .wide { display: none; }
   section { padding-top: 5rem; }
   .steps li { grid-template-columns: 5.5rem 1fr; }
