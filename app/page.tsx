@@ -4,6 +4,15 @@ import { getExperiences, getProjects, getSkills, type Project } from "@/lib/db";
 
 const email = "yannmoukoulou@yahoo.com";
 
+function Steps({ steps }: { steps: Project["steps"] }) {
+  if (!steps.length) return null;
+  return (
+    <ol className="card-visual steps">
+      {steps.map((s) => <li key={s.label}><b>{s.label}</b><span>{s.detail}</span></li>)}
+    </ol>
+  );
+}
+
 function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }) {
   const { result } = project;
   return (
@@ -24,11 +33,7 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
           project.repo_url && <a href={project.repo_url} className="more">Voir le code</a>
         )}
       </div>
-      {project.steps.length > 0 && (
-        <ol className="card-visual steps">
-          {project.steps.map((s) => <li key={s.label}><b>{s.label}</b><span>{s.detail}</span></li>)}
-        </ol>
-      )}
+      <Steps steps={project.steps} />
       {result && (
         <div className="card-visual chart" data-chart>
           {result.featured ? (
@@ -56,7 +61,7 @@ function ProjectRow({ project, reverse }: { project: Project; reverse: boolean }
 }
 
 export default async function Home() {
-  const [{ personal, exercises, school }, experiences, skills] = await Promise.all([
+  const [{ product, personal, exercises, school }, experiences, skills] = await Promise.all([
     getProjects(), getExperiences(), getSkills(),
   ]);
 
@@ -67,6 +72,7 @@ export default async function Home() {
       <nav className="nav">
         <a href="#top" className="nav-name">YM</a>
         <div className="nav-links">
+          <a href="#echodevis" className="wide">ÉchoDevis</a>
           <a href="#projets">Projets</a>
           <a href="#parcours">Parcours</a>
           <a href="#competences" className="wide">Compétences</a>
@@ -106,6 +112,24 @@ export default async function Home() {
       </header>
 
       <main>
+        <section id="echodevis">
+          <div className="section-head"><h2>ÉchoDevis</h2></div>
+          <article className="project">
+            <div className="card-text">
+              <h3>{product.title}</h3>
+              <p>{product.description}</p>
+              <p className="offer">Gratuit pendant la phase de test, puis 19 € par mois, sans engagement.</p>
+              <div className="demo-links">
+                <a href={product.demo_url!} className="btn btn-solid magnetic" target="_blank" rel="noopener">Essayer la démo, sans compte</a>
+                <a href="https://echodevis.fr" className="btn btn-line magnetic" target="_blank" rel="noopener">Découvrir ÉchoDevis</a>
+              </div>
+              <p>Vous êtes une agence ? <a href="https://echodevis.fr/agences" className="more" target="_blank" rel="noopener">Proposez-le à vos clients sous leur marque</a></p>
+              <p className="stack">Mon produit, développé avec {product.stack.join(", ")}</p>
+            </div>
+            <Steps steps={product.steps} />
+          </article>
+        </section>
+
         <section id="projets">
           <div className="section-head"><h2>Projets</h2></div>
           {personal.map((p, i) => <ProjectRow key={p.slug} project={p} reverse={i % 2 === 1} />)}

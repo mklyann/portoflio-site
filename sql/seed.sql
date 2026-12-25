@@ -7,10 +7,10 @@ INSERT INTO projects (slug, kind, position, title, description, repo_url, demo_u
   ('money-controller', 'perso', 1, 'Money controller : analyser et prévoir ses dépenses',
    'Près de quatre ans de relevés bancaires nettoyés (doublons, catégories écrites de 34 façons différentes, catégories manquantes retrouvées à partir du libellé), analysés par catégorie et par saison, puis 11 méthodes de prévision comparées, de la moyenne sur 12 mois jusqu''à Holt-Winters et SARIMA.',
    'https://github.com/mklyann/Money-controller', NULL),
-  ('relance-devis', 'perso', 2, 'Echo Devis',
-   'Un service en ligne pour les artisans qui envoient des devis puis oublient de relancer. Il repère les devis restés sans réponse et envoie une série de relances par e-mail, jamais plus d''une par jour pour un même client, avec un texte rédigé par Claude. Un tableau de bord suit les réponses et les signatures. J''ai tout construit seul : l''interface en React, la base Supabase où chaque entreprise ne voit que ses devis, l''envoi quotidien planifié sur Vercel et la rédaction par l''API Claude.',
-   'https://github.com/mklyann/relance-devis', 'https://relance-devis-inky.vercel.app'),
-  ('suivi-candidatures', 'perso', 3, 'Suivi des candidatures',
+  ('echodevis', 'produit', 1, 'La relance de devis qui obtient enfin une réponse',
+   'Beaucoup de devis restent sans réponse parce que personne ne relance le client. ÉchoDevis repère les devis en attente et prépare les relances au nom de l''artisan, avec son logo et sa couleur. Il relit, il envoie, et un clic arrête tout quand le client a répondu.',
+   NULL, 'https://echodevis.fr/demo'),
+  ('suivi-candidatures', 'perso', 2, 'Suivi des candidatures',
    'Une application pour suivre mes candidatures d''alternance, de stage ou d''emploi : une fiche par candidature, un tableau de bord (taux de réponse, délai moyen, entretiens à venir), une vue par étapes en glisser-déposer et des relances par mail après 10 jours sans réponse.',
    'https://github.com/mklyann/suivi-candidatures', 'https://suivi-candidatures-ivory.vercel.app'),
   ('house-price-prediction', 'exercice', 1, 'Prédire le prix des logements en Californie',
@@ -32,7 +32,7 @@ INSERT INTO project_technologies (project_id, technology_id, position)
 SELECT p.id, t.id, s.position
 FROM (VALUES
   ('suivi-candidatures', 'React', 1), ('suivi-candidatures', 'TypeScript', 2), ('suivi-candidatures', 'Vite', 3), ('suivi-candidatures', 'Vitest', 4),
-  ('relance-devis', 'React', 1), ('relance-devis', 'TypeScript', 2), ('relance-devis', 'Supabase', 3), ('relance-devis', 'API Claude', 4),
+  ('echodevis', 'React', 1), ('echodevis', 'TypeScript', 2), ('echodevis', 'Supabase', 3), ('echodevis', 'API Claude', 4),
   ('money-controller', 'Python', 1), ('money-controller', 'pandas', 2), ('money-controller', 'scikit-learn', 3), ('money-controller', 'statsmodels', 4),
   ('house-price-prediction', 'Python', 1), ('house-price-prediction', 'pandas', 2), ('house-price-prediction', 'scikit-learn', 3), ('house-price-prediction', 'Matplotlib', 4),
   ('titanic', 'Python', 1), ('titanic', 'pandas', 2), ('titanic', 'scikit-learn', 3),
@@ -47,11 +47,11 @@ JOIN technologies t ON t.name = s.tech;
 INSERT INTO project_steps (project_id, position, label, detail)
 SELECT p.id, s.position, s.label, s.detail
 FROM (VALUES
-  ('relance-devis', 1, 'Jour 0', 'Le devis part chez le client'),
-  ('relance-devis', 2, 'Jour 1', 'Première relance'),
-  ('relance-devis', 3, 'Jour 3', 'Deuxième relance'),
-  ('relance-devis', 4, 'Jour 7', 'Dernière relance'),
-  ('relance-devis', 5, 'Jour 14', 'Classement proposé sans suite'),
+  ('echodevis', 1, 'Jour 0', 'L''artisan envoie son devis'),
+  ('echodevis', 2, 'Jour 1', 'Première relance'),
+  ('echodevis', 3, 'Jour 3', 'Deuxième relance'),
+  ('echodevis', 4, 'Jour 4', 'Le client répond'),
+  ('echodevis', 5, 'Jour 7', 'Dernière relance annulée'),
   ('suivi-candidatures', 1, 'À envoyer', 'Candidature préparée'),
   ('suivi-candidatures', 2, 'Envoyée', 'Date d''envoi enregistrée'),
   ('suivi-candidatures', 3, '10 jours', 'Relance proposée par mail sans réponse'),

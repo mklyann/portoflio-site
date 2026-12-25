@@ -8,7 +8,7 @@ CREATE TABLE technologies (
 CREATE TABLE projects (
   id serial PRIMARY KEY,
   slug text NOT NULL UNIQUE,
-  kind text NOT NULL CHECK (kind IN ('perso', 'exercice', 'ecole')),
+  kind text NOT NULL CHECK (kind IN ('produit', 'perso', 'exercice', 'ecole')),
   position int NOT NULL,
   title text NOT NULL,
   description text NOT NULL,

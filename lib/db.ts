@@ -6,7 +6,7 @@ export type Bar = { label: string; width: number; value: string; highlighted: bo
 
 export type Project = {
   slug: string;
-  kind: "perso" | "exercice" | "ecole";
+  kind: "produit" | "perso" | "exercice" | "ecole";
   title: string;
   description: string;
   repo_url: string | null;
@@ -38,6 +38,7 @@ export async function getProjects() {
     ORDER BY p.kind DESC, p.position
   `);
   return {
+    product: rows.find((p) => p.kind === "produit")!,
     personal: rows.filter((p) => p.kind === "perso"),
     exercises: rows.filter((p) => p.kind === "exercice"),
     school: rows.filter((p) => p.kind === "ecole"),

@@ -12,7 +12,7 @@ Le schéma (`sql/schema.sql`) compte huit tables :
 
 | Table | Rôle | Relation |
 | --- | --- | --- |
-| `projects` | projets personnels et projets d'école | |
+| `projects` | produit, projets personnels, exercices et projets d'école | |
 | `technologies` | chaque technologie, une seule fois | |
 | `project_technologies` | technologies utilisées par chaque projet | plusieurs-à-plusieurs entre `projects` et `technologies` |
 | `project_steps` | étapes affichées à côté d'une application | un-à-plusieurs avec `projects` |
