@@ -61,10 +61,10 @@ export default function Services() {
           <div className="section-head"><h2>Exemples</h2></div>
           <dl className="skills">
             <div>
-              <dt>Echo Devis</dt>
+              <dt>ÉchoDevis</dt>
               <dd>
                 Relance des devis sans réponse pour les artisans, en marque blanche : e-mails au logo et aux couleurs de l&apos;entreprise.{" "}
-                <a href="https://relance-devis-inky.vercel.app" className="more" target="_blank" rel="noopener">Tester la démo</a>
+                <a href="https://echodevis.fr/agences" className="more" target="_blank" rel="noopener">Voir l&apos;offre pour les agences</a>
               </dd>
             </div>
             <div>
